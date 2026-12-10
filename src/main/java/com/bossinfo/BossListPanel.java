@@ -1,8 +1,11 @@
 package com.bossinfo;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -58,6 +61,9 @@ class BossListPanel extends JPanel
 		filters.setBackground(ColorScheme.DARK_GRAY_COLOR);
 		filters.setBorder(new EmptyBorder(PluginPanel.BORDER_OFFSET, PluginPanel.BORDER_OFFSET, 4,
 			PluginPanel.BORDER_OFFSET));
+
+		filters.add(Ui.fillWidth(betaNotice(onFeedback)));
+		filters.add(Box.createVerticalStrut(6));
 
 		search.setIcon(IconTextField.Icon.SEARCH);
 		search.setPreferredSize(new Dimension(PluginPanel.PANEL_WIDTH - 2 * PluginPanel.BORDER_OFFSET, 30));
@@ -117,6 +123,39 @@ class BossListPanel extends JPanel
 		add(Ui.verticalScroll(content), BorderLayout.CENTER);
 
 		rebuildTiles();
+	}
+
+	/**
+	 * A line at the top saying the plugin is a beta; clicking it opens the feedback form.
+	 */
+	private static JPanel betaNotice(Runnable onFeedback)
+	{
+		JLabel text = Ui.label("Any feedback is welcome!", FontManager.getRunescapeSmallFont(),
+			ColorScheme.LIGHT_GRAY_COLOR);
+		JPanel notice = new JPanel(new BorderLayout(6, 0));
+		notice.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+		notice.setBorder(new EmptyBorder(4, 5, 4, 5));
+		notice.add(Ui.pill("BETA", ColorScheme.BRAND_ORANGE, ColorScheme.DARKER_GRAY_COLOR), BorderLayout.WEST);
+		notice.add(text, BorderLayout.CENTER);
+		notice.setToolTipText("Boss Info is in beta, so some info may be missing or wrong. Click to send feedback.");
+		Ui.onClick(notice, onFeedback);
+		notice.addMouseListener(new MouseAdapter()
+		{
+			@Override
+			public void mouseEntered(MouseEvent e)
+			{
+				notice.setBackground(ColorScheme.DARKER_GRAY_HOVER_COLOR);
+				text.setForeground(Color.WHITE);
+			}
+
+			@Override
+			public void mouseExited(MouseEvent e)
+			{
+				notice.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+				text.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
+			}
+		});
+		return notice;
 	}
 
 	/**

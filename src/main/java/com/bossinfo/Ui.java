@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Polygon;
@@ -260,6 +261,31 @@ final class Ui
 		g.fill(new Polygon(new int[]{7, 1, 7}, new int[]{0, 5, 10}, 3));
 		g.dispose();
 		return image;
+	}
+
+	/**
+	 * A short tag such as "BETA": the text on a rounded background.
+	 */
+	static JLabel pill(String text, Color background, Color foreground)
+	{
+		JLabel pill = new JLabel(text)
+		{
+			@Override
+			protected void paintComponent(Graphics g)
+			{
+				Graphics2D g2 = (Graphics2D) g.create();
+				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+				g2.setColor(background);
+				g2.fillRoundRect(0, 0, getWidth(), getHeight(), 6, 6);
+				g2.dispose();
+				super.paintComponent(g);
+			}
+		};
+		pill.setFont(FontManager.getRunescapeSmallFont());
+		pill.setForeground(foreground);
+		pill.setBorder(new EmptyBorder(1, 5, 1, 5));
+		pill.setHorizontalAlignment(SwingConstants.CENTER);
+		return pill;
 	}
 
 	/**

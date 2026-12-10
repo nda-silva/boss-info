@@ -2,6 +2,9 @@
 
 A side panel with every boss on the hiscores, shown with the game's own boss icons.
 
+> **Beta**: Boss Info is new, so some boss info or gear may be missing or wrong. Any feedback is welcome: use
+> **Suggestions & feedback** in the panel, or [open an issue](https://github.com/nda-silva/boss-info/issues/new).
+
 - **Boss grid**: every boss in a box, with your kill count in the corner like an item stack. Search by name or by
   the usual abbreviations (`cox`, `tob hm`, `kbd`, `cg`...), or pick a kind of boss: God Wars Dungeon, Wilderness,
   Slayer, Raids, Desert Treasure II, Minigames & challenges, Skilling or Other.

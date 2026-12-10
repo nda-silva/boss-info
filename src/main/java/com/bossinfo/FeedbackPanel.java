@@ -70,7 +70,8 @@ class FeedbackPanel extends JPanel
 
 		JPanel card = Ui.card();
 		card.add(Ui.heading("Suggestions & feedback"));
-		card.add(Ui.wrapped("Have an idea, a missing boss or wrong info? Write it here and open it as an issue on "
+		card.add(Ui.wrapped("Boss Info is in beta, so any feedback is welcome. Have an idea, a missing boss or wrong "
+			+ "info? Write it here and open it as an issue on "
 			+ "the plugin's GitHub page. Your browser shows it to check before you submit; nothing is sent from the "
 			+ "game. Posting needs a free GitHub account.", FontManager.getRunescapeSmallFont(),
 			ColorScheme.LIGHT_GRAY_COLOR, TEXT_WIDTH));
