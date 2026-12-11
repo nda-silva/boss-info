@@ -20,7 +20,7 @@ public class FeedbackPanelTest
 		assertEquals("/nda-silva/boss-info/issues/new", url.encodedPath());
 		assertEquals("[Wrong boss info] Vorkath: Max hit is wrong", url.queryParameter("title"));
 		assertEquals("Max hit is wrong\nIt should be 75\n\n---\nBoss: Vorkath\n"
-			+ "Sent from the Boss Info plugin (RuneLite 1.12.0)", url.queryParameter("body"));
+			+ "Sent from the Boss Info plugin " + BossInfoPlugin.VERSION + " (RuneLite 1.12.0)", url.queryParameter("body"));
 
 		String title = HttpUrl.get(FeedbackPanel.issueUrl("Suggestion", "a".repeat(100), null, null))
 			.queryParameter("title");
@@ -37,7 +37,8 @@ public class FeedbackPanelTest
 		String cut = FeedbackPanel.issueUrl("Other", dragons, boss, "1.12.0");
 		assertTrue(cut.length() + " characters", cut.length() <= FeedbackPanel.MAX_URL_LENGTH);
 		String body = HttpUrl.get(cut).queryParameter("body");
-		assertTrue(body, body.endsWith(" [...]\n\n---\nBoss: Vorkath\nSent from the Boss Info plugin (RuneLite 1.12.0)"));
+		assertTrue(body, body.endsWith(" [...]\n\n---\nBoss: Vorkath\nSent from the Boss Info plugin "
+			+ BossInfoPlugin.VERSION + " (RuneLite 1.12.0)"));
 		assertTrue(body.startsWith("🐉🐉"));
 		assertFalse(body.contains("?"));
 		String dragonTitle = HttpUrl.get(cut).queryParameter("title");

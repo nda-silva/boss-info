@@ -189,7 +189,7 @@ class FeedbackPanel extends JPanel
 		{
 			footer.append("Boss: ").append(boss.name).append('\n');
 		}
-		footer.append("Sent from the Boss Info plugin");
+		footer.append("Sent from the Boss Info plugin ").append(BossInfoPlugin.VERSION);
 		if (runeliteVersion != null)
 		{
 			footer.append(" (RuneLite ").append(runeliteVersion).append(')');

@@ -154,7 +154,8 @@ class BossListPanel extends JPanel
 		notice.setBorder(new EmptyBorder(4, 5, 4, 5));
 		notice.add(Ui.pill("BETA", ColorScheme.BRAND_ORANGE, ColorScheme.DARKER_GRAY_COLOR), BorderLayout.WEST);
 		notice.add(text, BorderLayout.CENTER);
-		notice.setToolTipText("Boss Info is in beta, so some info may be missing or wrong. Click to send feedback.");
+		notice.setToolTipText("Boss Info " + BossInfoPlugin.VERSION
+			+ " is in beta, so some info may be missing or wrong. Click to send feedback.");
 		Ui.onClick(notice, onFeedback);
 		notice.addMouseListener(new MouseAdapter()
 		{
