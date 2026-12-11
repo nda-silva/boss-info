@@ -33,11 +33,22 @@ public interface BossInfoConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "killArrow",
+		name = "Show kill arrow",
+		description = "When a kill raises a kill count, a small yellow arrow rises beside it and fades",
+		position = 3
+	)
+	default boolean killArrow()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "hiscoreLookup",
 		name = "Look up hiscores",
 		description = "Fill in kill counts from the official OSRS hiscores when you open the panel."
 			+ " Kills below the hiscore threshold still come from your game messages.",
-		position = 3
+		position = 4
 	)
 	default boolean hiscoreLookup()
 	{
@@ -49,7 +60,7 @@ public interface BossInfoConfig extends Config
 		name = "Gear tier",
 		description = "Which tier of the wiki's gear options to show: the best listed (high), the last listed (low),"
 			+ " or the middle one. Also changed from the panel.",
-		position = 4
+		position = 5
 	)
 	default GearTier gearTier()
 	{

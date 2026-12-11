@@ -300,7 +300,7 @@ public class BossInfoPlugin extends Plugin
 		SwingUtilities.invokeLater(() ->
 		{
 			refreshQueued.set(false);
-			boolean animate = liveRefresh.getAndSet(false);
+			boolean animate = liveRefresh.getAndSet(false) && config.killArrow();
 			if (panel != null)
 			{
 				panel.refreshKillCounts(animate);
