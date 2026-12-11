@@ -57,6 +57,7 @@ class BossDetailPanel extends JPanel
 	private final Consumer<GearTier> tierSaver;
 	private final Waypoints waypoints;
 	private final Consumer<Boss> onFeedback;
+	private final boolean devTools;
 
 	private final JPanel content = new JPanel();
 	private final JScrollPane scroll;
@@ -71,7 +72,7 @@ class BossDetailPanel extends JPanel
 	private Function<Boss, KillCountInfo> killCounts = b -> KillCountInfo.NONE;
 
 	BossDetailPanel(BossRepository repository, IconSource icons, BossInfoConfig config, Consumer<GearTier> tierSaver,
-		Waypoints waypoints, Runnable onBack, Consumer<Boss> onFeedback)
+		Waypoints waypoints, Runnable onBack, Consumer<Boss> onFeedback, boolean devTools)
 	{
 		this.repository = repository;
 		this.icons = icons;
@@ -79,6 +80,7 @@ class BossDetailPanel extends JPanel
 		this.tierSaver = tierSaver;
 		this.waypoints = waypoints;
 		this.onFeedback = onFeedback;
+		this.devTools = devTools;
 
 		setLayout(new BorderLayout());
 		setBackground(ColorScheme.DARK_GRAY_COLOR);
@@ -198,6 +200,11 @@ class BossDetailPanel extends JPanel
 			killCard.add(Box.createVerticalStrut(2));
 			killCard.add(Ui.wrapped("Kills are counted from your kill count messages and the hiscores.",
 				FontManager.getRunescapeSmallFont(), Ui.LABEL_COLOR, TEXT_WIDTH));
+		}
+		if (devTools)
+		{
+			killCard.add(Box.createVerticalStrut(6));
+			killCard.add(Ui.fillWidth(BossListPanel.testKillButton(killArrow::start)));
 		}
 		killCard.revalidate();
 		killCard.repaint();

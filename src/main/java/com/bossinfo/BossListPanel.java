@@ -46,7 +46,7 @@ class BossListPanel extends JPanel
 	private Function<Boss, KillCountInfo> killCounts = boss -> KillCountInfo.NONE;
 
 	BossListPanel(List<Boss> bosses, BossInfoConfig config, IconSource icons, Consumer<Boss> onSelect,
-		Runnable onFeedback)
+		Runnable onFeedback, boolean devTools)
 	{
 		this.bosses = bosses;
 		this.config = config;
@@ -98,6 +98,11 @@ class BossListPanel extends JPanel
 		category.setToolTipText("Show one kind of boss");
 		category.addActionListener(e -> filter());
 		filters.add(Ui.fillWidth(category));
+		if (devTools)
+		{
+			filters.add(Box.createVerticalStrut(4));
+			filters.add(Ui.fillWidth(testKillButton(() -> tiles.forEach(BossTile::testArrow))));
+		}
 		add(filters, BorderLayout.NORTH);
 
 		JPanel content = new JPanel(new BorderLayout());
@@ -123,6 +128,18 @@ class BossListPanel extends JPanel
 		add(Ui.verticalScroll(content), BorderLayout.CENTER);
 
 		rebuildTiles();
+	}
+
+	/**
+	 * Developer mode only: plays the kill arrow without a kill, to check how it looks.
+	 */
+	static JButton testKillButton(Runnable play)
+	{
+		JButton button = new JButton("Test kill animation");
+		button.setFocusable(false);
+		button.setToolTipText("Developer mode only: plays the arrow shown when a kill count goes up");
+		button.addActionListener(e -> play.run());
+		return button;
 	}
 
 	/**

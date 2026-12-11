@@ -28,9 +28,12 @@ class BossInfoPanel extends PluginPanel
 	private Function<Boss, KillCountInfo> killCounts;
 	private boolean showingDetail;
 
+	/**
+	 * @param devTools whether to show the developer mode tools, such as the button that plays the kill arrow
+	 */
 	BossInfoPanel(BossRepository repository, BossInfoConfig config, IconSource icons,
 		Function<Boss, KillCountInfo> killCounts, Consumer<GearTier> tierSaver, Waypoints waypoints,
-		Runnable onOpen, Runnable onClose)
+		Runnable onOpen, Runnable onClose, boolean devTools)
 	{
 		super(false);
 		this.killCounts = killCounts;
@@ -41,9 +44,9 @@ class BossInfoPanel extends PluginPanel
 		setBackground(ColorScheme.DARK_GRAY_COLOR);
 
 		listPanel = new BossListPanel(repository.getBosses(), config, icons, this::showBoss,
-			() -> showFeedback(null));
+			() -> showFeedback(null), devTools);
 		detailPanel = new BossDetailPanel(repository, icons, config, tierSaver, waypoints, this::showList,
-			this::showFeedback);
+			this::showFeedback, devTools);
 		feedbackPanel = new FeedbackPanel(this::closeFeedback);
 
 		cardPanel.setBackground(ColorScheme.DARK_GRAY_COLOR);

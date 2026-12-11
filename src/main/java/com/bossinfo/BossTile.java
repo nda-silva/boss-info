@@ -88,6 +88,17 @@ class BossTile extends JPanel
 		repaint();
 	}
 
+	/**
+	 * Plays the kill arrow without a kill, for the developer mode test button; only on a tile showing a count.
+	 */
+	void testArrow()
+	{
+		if (!killCount.isEmpty())
+		{
+			arrow.start();
+		}
+	}
+
 	@Override
 	public Dimension getPreferredSize()
 	{

@@ -4,6 +4,7 @@ import com.google.inject.Provides;
 import java.awt.image.BufferedImage;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.inject.Inject;
+import javax.inject.Named;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
@@ -65,6 +66,11 @@ public class BossInfoPlugin extends Plugin
 	@Inject
 	private BossRoutes routes;
 
+	// set when the client runs with --developer-mode, as from ./gradlew run
+	@Inject
+	@Named("developerMode")
+	private boolean developerMode;
+
 	private BossInfoPanel panel;
 	private NavigationButton navButton;
 	// set on the Swing thread, read on the client thread
@@ -84,7 +90,7 @@ public class BossInfoPlugin extends Plugin
 	{
 		repository.load();
 		panel = new BossInfoPanel(repository, config, iconSource, killCounts::info, this::saveGearTier, routes,
-			this::onPanelOpened, () -> panelOpen = false);
+			this::onPanelOpened, () -> panelOpen = false, developerMode);
 
 		BufferedImage icon = ImageUtil.loadImageResource(getClass(), "panel_icon.png");
 		navButton = NavigationButton.builder()
