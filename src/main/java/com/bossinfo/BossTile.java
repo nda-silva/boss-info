@@ -31,6 +31,8 @@ class BossTile extends JPanel
 	private final String name;
 	private BufferedImage icon;
 	private String killCount = "";
+	private int kills = -1;
+	private final KillArrow arrow = new KillArrow(this);
 
 	BossTile(Boss boss, boolean showName, IconSource icons, Consumer<Boss> onSelect)
 	{
@@ -70,8 +72,17 @@ class BossTile extends JPanel
 		});
 	}
 
-	void setKillCount(int kills, boolean show)
+	/**
+	 * @param animate whether a rise is a kill just made, shown with the yellow arrow; not when kills come from the
+	 *                hiscores or another account
+	 */
+	void setKillCount(int kills, boolean show, boolean animate)
 	{
+		if (animate && show && kills > Math.max(this.kills, 0))
+		{
+			arrow.start();
+		}
+		this.kills = kills;
 		killCount = show && kills > 0 ? Ui.shortNumber(kills) : "";
 		setToolTipText(kills > 0 ? boss.name + " - " + Ui.number(kills) + " kills" : boss.name);
 		repaint();
@@ -125,6 +136,7 @@ class BossTile extends JPanel
 			g.drawString(killCount, x + 1, y + 1);
 			g.setColor(Ui.KC_COLOR);
 			g.drawString(killCount, x, y);
+			arrow.paint(g, x + metrics.stringWidth(killCount) + 2, y, 1, true);
 		}
 	}
 

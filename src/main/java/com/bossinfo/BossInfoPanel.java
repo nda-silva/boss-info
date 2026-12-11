@@ -52,7 +52,7 @@ class BossInfoPanel extends PluginPanel
 		cardPanel.add(feedbackPanel, FEEDBACK);
 		add(cardPanel, BorderLayout.CENTER);
 
-		listPanel.refreshKillCounts(killCounts);
+		listPanel.refreshKillCounts(killCounts, false);
 	}
 
 	@Override
@@ -96,13 +96,15 @@ class BossInfoPanel extends PluginPanel
 
 	/**
 	 * Re-reads the kill counts, after a kill or a hiscore lookup.
+	 *
+	 * @param live whether a kill changed them: counts that went up show the yellow arrow
 	 */
-	void refreshKillCounts()
+	void refreshKillCounts(boolean live)
 	{
-		listPanel.refreshKillCounts(killCounts);
+		listPanel.refreshKillCounts(killCounts, live);
 		if (showingDetail)
 		{
-			detailPanel.refreshKillCount(killCounts);
+			detailPanel.refreshKillCount(killCounts, live);
 		}
 	}
 

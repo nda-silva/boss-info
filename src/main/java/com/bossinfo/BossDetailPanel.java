@@ -3,6 +3,7 @@ package com.bossinfo;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
@@ -40,6 +41,10 @@ class BossDetailPanel extends JPanel
 	private static final int LABEL_WIDTH = 78;
 	private static final int VALUE_WIDTH = 120;
 	private static final int TITLE_WIDTH = 148;
+	private static final int BRING_ICON_WIDTH = 36;
+	private static final int BRING_ICON_HEIGHT = 32;
+	private static final int BRING_GAP = 6;
+	private static final Font KILLS_FONT = FontManager.getRunescapeBoldFont().deriveFont(24f);
 	private static final String[][] LEVELS = {
 		{"hitpoints", "Hitpoints"}, {"attack", "Attack"}, {"strength", "Strength"},
 		{"defence", "Defence"}, {"magic", "Magic"}, {"ranged", "Ranged"},
@@ -57,8 +62,11 @@ class BossDetailPanel extends JPanel
 	private final JScrollPane scroll;
 	private final JPanel killCard = Ui.card();
 	private final JPanel formCards = new JPanel();
+	// kept across rebuilds of the kill card, so a second refresh doesn't cut its animation short
+	private final KillArrow.View killArrow = new KillArrow.View(KILLS_FONT, 2);
 
 	private Boss boss;
+	private int shownKills = -1;
 	private GearPanel gearPanel;
 	private Function<Boss, KillCountInfo> killCounts = b -> KillCountInfo.NONE;
 
@@ -113,9 +121,15 @@ class BossDetailPanel extends JPanel
 		content.add(titleCard());
 		addGap();
 		content.add(killCard);
-		refreshKillCount(killCounts);
+		killArrow.stop();
+		refreshKillCount(killCounts, false);
 		addGap();
 		content.add(aboutCard());
+		if (!boss.bring.isEmpty() || boss.bringNote != null)
+		{
+			addGap();
+			content.add(bringCard());
+		}
 
 		formCards.removeAll();
 		if (!boss.forms.isEmpty())
@@ -135,7 +149,10 @@ class BossDetailPanel extends JPanel
 		scroll.getVerticalScrollBar().setValue(0);
 	}
 
-	void refreshKillCount(Function<Boss, KillCountInfo> killCounts)
+	/**
+	 * @param live whether a kill changed the count: when it went up, the yellow arrow rises beside it
+	 */
+	void refreshKillCount(Function<Boss, KillCountInfo> killCounts, boolean live)
 	{
 		this.killCounts = killCounts;
 		if (boss == null)
@@ -144,13 +161,20 @@ class BossDetailPanel extends JPanel
 		}
 
 		KillCountInfo info = killCounts.apply(boss);
+		if (live && info.getKills() > Math.max(shownKills, 0))
+		{
+			killArrow.start();
+		}
+		shownKills = info.getKills();
 		killCard.removeAll();
 		killCard.add(Ui.heading("Kill count"));
 
-		JLabel kills = Ui.label(info.getKills() >= 0 ? Ui.number(info.getKills()) : "0",
-			FontManager.getRunescapeBoldFont().deriveFont(24f), Ui.KC_COLOR);
-		kills.setAlignmentX(Ui.LEFT);
-		killCard.add(kills);
+		JLabel kills = Ui.label(info.getKills() >= 0 ? Ui.number(info.getKills()) : "0", KILLS_FONT, Ui.KC_COLOR);
+		JPanel count = new JPanel(new BorderLayout(4, 0));
+		count.setOpaque(false);
+		count.add(kills, BorderLayout.WEST);
+		count.add(killArrow, BorderLayout.CENTER);
+		killCard.add(Ui.fillWidth(count));
 
 		List<String> lines = new ArrayList<>();
 		for (Map.Entry<String, Integer> extra : info.getExtras().entrySet())
@@ -280,6 +304,59 @@ class BossDetailPanel extends JPanel
 		card.add(Ui.fillWidth(buttons));
 		card.add(Box.createVerticalStrut(3));
 		card.add(status);
+	}
+
+	/**
+	 * What to carry: keys, tools and cures, each with its icon and what it is for.
+	 */
+	private JPanel bringCard()
+	{
+		JPanel card = Ui.card();
+		card.add(Ui.heading("Bring"));
+		if (boss.bring.isEmpty())
+		{
+			card.add(Ui.wrapped(boss.bringNote, FontManager.getRunescapeSmallFont(), ColorScheme.LIGHT_GRAY_COLOR,
+				TEXT_WIDTH));
+			return card;
+		}
+		for (int i = 0; i < boss.bring.size(); i++)
+		{
+			if (i > 0)
+			{
+				card.add(Box.createVerticalStrut(4));
+			}
+			card.add(bringRow(boss.bring.get(i)));
+		}
+		return card;
+	}
+
+	private JPanel bringRow(Boss.BringItem item)
+	{
+		JLabel icon = new JLabel();
+		icon.setPreferredSize(new Dimension(BRING_ICON_WIDTH, BRING_ICON_HEIGHT));
+		icon.setHorizontalAlignment(SwingConstants.CENTER);
+		icon.setVerticalAlignment(SwingConstants.TOP);
+		if (item.item > 0)
+		{
+			icons.itemIcon(item.item, image -> icon.setIcon(new ImageIcon(Ui.fit(image, BRING_ICON_WIDTH,
+				BRING_ICON_HEIGHT))));
+		}
+
+		int width = TEXT_WIDTH - BRING_ICON_WIDTH - BRING_GAP;
+		JPanel text = new JPanel();
+		text.setLayout(new BoxLayout(text, BoxLayout.Y_AXIS));
+		text.setOpaque(false);
+		text.add(Ui.wrapped(item.name, FontManager.getRunescapeSmallFont(), Ui.VALUE_COLOR, width));
+		if (item.note != null)
+		{
+			text.add(Ui.wrapped(item.note, FontManager.getRunescapeSmallFont(), ColorScheme.LIGHT_GRAY_COLOR, width));
+		}
+
+		JPanel row = new JPanel(new BorderLayout(BRING_GAP, 0));
+		row.setOpaque(false);
+		row.add(icon, BorderLayout.WEST);
+		row.add(text, BorderLayout.CENTER);
+		return Ui.fillWidth(row);
 	}
 
 	/**

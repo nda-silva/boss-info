@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-11",
  "source": "Old School RuneScape Wiki (https://oldschool.runescape.wiki), CC BY-NC-SA 3.0",
  "bosses": [
   {
@@ -677,6 +677,18 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Boots of stone",
+     "item": 23037,
+     "note": "Or granite boots; the heat hurts unless Elite Kebos diary"
+    },
+    {
+     "name": "Antidote++",
+     "item": 5952,
+     "note": "The Hydra poisons you; cooked moonlight antelope also cures"
+    }
+   ],
    "description": "The Alchemical Hydra is a boss version of hydra, found in the lower level of the Karuulm Slayer Dungeon in Mount Karuulm, requiring level 95 Slayer to kill. The Alchemical Hydra was the creation of a Dragonkin named Karuulm.",
    "forms": [
     {
@@ -1153,6 +1165,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Anti-venom",
+     "item": 12905,
+     "note": "His attacks and acid pools envenom you"
+    }
+   ],
    "description": "Araxxor is the boss version of araxytes found in an instanced lair inside the Morytania Spider Cave, requiring level 92 Slayer and access to Morytania to kill. As a Slayer boss, he may only be killed while on a spider or araxyte Slayer task. Konar quo Maten can also assign Araxxor specifically when she assigns a boss task.",
    "forms": [
     {
@@ -1591,6 +1610,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Spade",
+     "item": 952,
+     "note": "Dig on each mound to enter the brothers' crypts"
+    }
+   ],
    "description": "The Barrows is a series of six burial mounds east of Mort'ton in which the Barrows brothers were entombed after their deaths during the Third Age. 'Barrows' also commonly refers to the minigame-like dungeon-delving experience of looting the chest at the centre of the tunnels beneath the crypts, released on 9 May 2005.",
    "forms": [
     {
@@ -2267,7 +2293,37 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Mossy key",
+     "item": 22374,
+     "note": "Opens the gate the first time, and her chest after each kill"
+    },
+    {
+     "name": "Axe",
+     "item": 1351,
+     "note": "Only an axe or secateurs kills her growthlings"
+    },
+    {
+     "name": "Antipoison",
+     "item": 2446,
+     "note": "She poisons on members' worlds"
+    },
+    {
+     "name": "Brass key",
+     "item": 983,
+     "note": "If the route takes the locked shed west of the Cooks' Guild"
+    },
+    {
+     "name": "Knife or slash weapon",
+     "item": 946,
+     "note": "Cuts the sewer web, if the route takes the Varrock manhole"
+    }
+   ],
    "description": "Bryophyta, the Moss Giantess, is an ancient and mystical moss giant boss who can be found in her lair in the Varrock Sewers. The entrance to the lair is located just east of the moss giants in the sewers, and can be accessed by navigating the sewers, using the level 51 Agility shortcut from Edgeville Dungeon, or by teleporting with a giantsoul amulet.",
+   "kcKeys": [
+    "bryophyta chests opened"
+   ],
    "forms": [
     {
      "name": "Bryophyta",
@@ -2715,6 +2771,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Dusty key",
+     "item": 1590,
+     "note": "For the Taverley Dungeon gate; the 70 Agility pipe skips it"
+    }
+   ],
    "description": "Cerberus is a level 318 hellhound boss who resides in Cerberus' Lair, deep beneath the Taverley Dungeon in the cave entrance in the north-east part of the hellhound area, which is found beyond the poisonous spiders. Defeating Cerberus requires a Slayer level of 91, along with a task of hellhounds or Cerberus herself.",
    "forms": [
     {
@@ -2924,6 +2987,7 @@
      ]
     ]
    },
+   "bringNote": "The raid supplies its tools and potions",
    "description": "The Chambers of Xeric is a raid located within a sprawling cave system beneath Mount Quidamortem in the Kebos Lowlands. It was the first raid introduced to Old School RuneScape.",
    "forms": [
     {
@@ -3391,6 +3455,7 @@
      ]
     ]
    },
+   "bringNote": "The raid supplies its tools and potions",
    "description": "The Chambers of Xeric's Challenge Mode is a Chambers of Xeric raid with increased difficulty. Apart from the Great Olm's health, all of the enemies' combat stats (including health) are increased by 50%, making them harder to kill.",
    "forms": [
     {
@@ -3853,6 +3918,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Knife or slash weapon",
+     "item": 946,
+     "note": "Cuts the web, if the route takes the Edgeville lever"
+    }
+   ],
    "description": "The Chaos Elemental is a dark cloud with six tentacles that dwells in the members-only section of the Wilderness, just west of the Rogues' Castle. This area is moderately easy to access from the deep Wilderness teleport lever in Ardougne or Edgeville.",
    "forms": [
     {
@@ -4175,6 +4247,18 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Ropes",
+     "item": 954,
+     "note": "Three the first time: one for the dungeon, two for her side"
+    },
+    {
+     "name": "Climbing boots",
+     "item": 3105,
+     "note": "Needed each trip unless you teleport to Trollheim"
+    }
+   ],
    "description": "Commander Zilyana is the appointed leader of Saradomin's forces in the God Wars Dungeon and one of only three known still living representatives of the Icyene race, one being the half-human half-Icyene Safalaan and the other being a full-blooded Icyene encountered during the quest The Blood Moon Rises.",
    "forms": [
     {
@@ -4946,6 +5030,23 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Pet rock",
+     "item": 3695,
+     "note": "Stands in for a partner on the door buttons"
+    },
+    {
+     "name": "Rune thrownaxe",
+     "item": 805,
+     "note": "Its special opens the doors when you have no partner"
+    },
+    {
+     "name": "Antidote++",
+     "item": 5952,
+     "note": "Spinolyps around the kings poison you"
+    }
+   ],
    "description": "Dagannoth Prime is the Magic-based Dagannoth King found in the depths of the Waterbirth Island Dungeon, along with fellow Dagannoth Kings, Dagannoth Rex and Dagannoth Supreme. Prime is the only monster to drop the Seers ring and Mud battlestaff. He, along with the other Dagannoth Kings, can also drop the dragon axe.",
    "forms": [
     {
@@ -5249,6 +5350,23 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Pet rock",
+     "item": 3695,
+     "note": "Stands in for a partner on the door buttons"
+    },
+    {
+     "name": "Rune thrownaxe",
+     "item": 805,
+     "note": "Its special opens the doors when you have no partner"
+    },
+    {
+     "name": "Antidote++",
+     "item": 5952,
+     "note": "Spinolyps around the kings poison you"
+    }
+   ],
    "description": "Dagannoth Rex is the Melee-based Dagannoth King found in the depths of the Waterbirth Island Dungeon, along with fellow Dagannoth Kings, Dagannoth Supreme and Dagannoth Prime. Rex is the only monster to drop the Berserker and Warrior rings. He, along with the other Dagannoth Kings, can also drop the rare dragon axe.",
    "forms": [
     {
@@ -5552,6 +5670,23 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Pet rock",
+     "item": 3695,
+     "note": "Stands in for a partner on the door buttons"
+    },
+    {
+     "name": "Rune thrownaxe",
+     "item": 805,
+     "note": "Its special opens the doors when you have no partner"
+    },
+    {
+     "name": "Antidote++",
+     "item": 5952,
+     "note": "Spinolyps around the kings poison you"
+    }
+   ],
    "description": "Dagannoth Supreme is the Ranged-based Dagannoth King found in the depths of the Waterbirth Island Dungeon, along with fellow Dagannoth Kings, Dagannoth Rex and Dagannoth Prime. Supreme is the only monster to drop the archers ring and seercull. He, along with the other Dagannoth Kings, can also drop the dragon axe.",
    "forms": [
     {
@@ -5851,6 +5986,18 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Axe",
+     "item": 1351,
+     "note": "Chops the swamp vine on the way to him"
+    },
+    {
+     "name": "Rake",
+     "item": 5341,
+     "note": "Clears small vines, if the route crosses the whole swamp"
+    }
+   ],
    "description": "The Deranged archaeologist is a relatively simple boss that resides at the southern end of the Tar Swamp on Fossil Island. His special attack mechanic is similar to that of the Crazy archaeologist and the Chaos Fanatic.",
    "forms": [
     {
@@ -5990,6 +6137,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Anti-venom",
+     "item": 12905,
+     "note": "The Doom envenoms you"
+    }
+   ],
    "description": "The Doom of Mokhaiotl, also referred to as Osto-Ayak, is a giant insect-like, demonic boss found in the Ruins of Mokhaiotl, which is accessed during The Final Dawn quest, deep beneath the Tlati Rainforest.",
    "forms": [
     {
@@ -6410,6 +6564,7 @@
      ]
     ]
    },
+   "bringNote": "The asylum supplies the poison ingredients and a pickaxe",
    "description": "Duke Sucellus is a chthonian demon sealed in Ghorrock Prison, who is encountered during Desert Treasure II - The Fallen Empire. A high-ranking commander of the Zarosian Empire, Sucellus took informal command of the remaining forces of the Empire after the Betrayal of Zaros. A stronger variant of him can be fought again after the completion of the quest.",
    "kcExtra": {
     "Awakened": [
@@ -6588,6 +6743,23 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Hammer",
+     "item": 2347,
+     "note": "Bangs open the big door; any warhammer works too"
+    },
+    {
+     "name": "Rope",
+     "item": 954,
+     "note": "Gets you into the dungeon the first time"
+    },
+    {
+     "name": "Climbing boots",
+     "item": 3105,
+     "note": "Needed each trip unless you teleport to Trollheim"
+    }
+   ],
    "description": "General Graardor is the leader of Bandos' forces within the God Wars Dungeon. He is the only known living member of the Ourg race.",
    "forms": [
     {
@@ -7257,6 +7429,18 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Spade",
+     "item": 952,
+     "note": "Dig a mole hill in Falador Park to get in"
+    },
+    {
+     "name": "Light source",
+     "item": 4548,
+     "note": "The dark tunnels hurt you without one"
+    }
+   ],
    "description": "The Giant Mole (Talpidae wysonian) is a relatively simple boss found in the Mole Hole under Falador Park.",
    "forms": [
     {
@@ -7679,6 +7863,18 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Brittle key",
+     "item": 21724,
+     "note": "Unlocks the gate to the roof the first time"
+    },
+    {
+     "name": "Rock hammer",
+     "item": 4162,
+     "note": "Finishes them off; a granite hammer works too"
+    }
+   ],
    "description": "The Grotesque Guardians are a pair of gargoyles, Dusk and Dawn, found on the Slayer Tower's rooftop, whose entrance is found on the. In order to access the roof for the first time, players must unlock the gate using a brittle key obtained from killing gargoyles during a Slayer task (requiring 75 Slayer).",
    "forms": [
     {
@@ -7953,6 +8149,23 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Hespori seed",
+     "item": 22875,
+     "note": "Plant it with a seed dibber; it grows for 22 to 32 hours"
+    },
+    {
+     "name": "Spade",
+     "item": 952,
+     "note": "Digging up the grown plant wakes Hespori"
+    },
+    {
+     "name": "Antipoison",
+     "item": 2446,
+     "note": "Hespori poisons you"
+    }
+   ],
    "description": "The Hespori is a sporadic Farming boss fought in the cave within the west wing of the Farming Guild which requires 65 Farming to access. To fight the Hespori, you must first plant a hespori seed in the hespori patch within the cave, and then wait 22-32 hours for it to grow (depending on planting time).",
    "forms": [
     {
@@ -8199,6 +8412,18 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Ropes",
+     "item": 954,
+     "note": "Two to get down to her; they stay with the Hard Desert diary"
+    },
+    {
+     "name": "Antipoison",
+     "item": 2446,
+     "note": "Her guardians and soldiers on the way poison you"
+    }
+   ],
    "description": "The Kalphite Queen (Kalphiscarabeinae pasha), also called the KQ, is the strongest of the Kalphites.",
    "forms": [
     {
@@ -8578,6 +8803,18 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Anti-dragon shield",
+     "item": 1540,
+     "note": "Or an antifire potion, against his dragonfire"
+    },
+    {
+     "name": "Antipoison",
+     "item": 2446,
+     "note": "His poison breath poisons you"
+    }
+   ],
    "description": "The King Black Dragon, commonly referred to as KBD, is a three-headed dragon located in his lair, accessible only through the deep Wilderness. With a combat level of 276, he is one of the strongest dragons in Old School RuneScape.",
    "forms": [
     {
@@ -9192,6 +9429,28 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Crossbow",
+     "item": 9174,
+     "note": "Any crossbow, to grapple across to Armadyl's side"
+    },
+    {
+     "name": "Mith grapple",
+     "item": 9419,
+     "note": "Fired from the crossbow; needs 70 Ranged"
+    },
+    {
+     "name": "Rope",
+     "item": 954,
+     "note": "Gets you into the dungeon the first time"
+    },
+    {
+     "name": "Climbing boots",
+     "item": 3105,
+     "note": "Needed each trip unless you teleport to Trollheim"
+    }
+   ],
    "description": "Kree'arra is one of Armadyl's most trusted generals. He is the most powerful of the surviving aviansie, and leader to the forces of Armadyl's Eyrie in the God Wars Dungeon.",
    "forms": [
     {
@@ -9562,6 +9821,23 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Antidote++",
+     "item": 5952,
+     "note": "His melee poisons you, even through Protect from Melee"
+    },
+    {
+     "name": "Rope",
+     "item": 954,
+     "note": "Gets you into the dungeon the first time"
+    },
+    {
+     "name": "Climbing boots",
+     "item": 3105,
+     "note": "Needed each trip unless you teleport to Trollheim"
+    }
+   ],
    "description": "K'ril Tsutsaroth is the leader of Zamorak's forces in the God Wars Dungeon.",
    "forms": [
     {
@@ -9996,6 +10272,7 @@
      ]
     ]
    },
+   "bringNote": "Neypotzli supplies food, potions and tools",
    "description": "The Moons of Peril are three nagua bosses imprisoned in Neypotzli, a prison located beneath Cam Torum. Aimed at mid-level players of at least level 75 combat, players may fight each boss one-by-one, using the powerful resources within Neypotzli to restock between fights. Completing the Perilous Moons quest acts as an introduction to Neypotzli and the bosses, and is required to fight them.",
    "kcKeys": [
     "lunar chest"
@@ -10575,6 +10852,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Antipoison",
+     "item": 2446,
+     "note": "Its green spit poisons you"
+    }
+   ],
    "description": "The Maggot King is a boss in Vampyrium that requires completion of The Blood Moon Rises to kill. The entrance to its lair can be found in the forest east of Sangvesti, near the Ruined Village.",
    "forms": [
     {
@@ -10907,6 +11191,23 @@
    "members": true,
    "release": "11 April 2019",
    "location": "Watson's house (upstairs)",
+   "route": {
+    "name": "Watson's house (strange casket, upstairs)",
+    "points": [
+     [
+      1647,
+      3572,
+      1
+     ]
+    ]
+   },
+   "bring": [
+    {
+     "name": "Mimic casket",
+     "item": 23184,
+     "note": "Show it to the strange casket upstairs in Watson's house"
+    }
+   ],
    "description": "The Mimic is a sporadic boss who can be fought by presenting a mimic casket to the strange casket found upstairs in Watson's house. Mimics can be obtained from an elite or master reward casket after asking the strange casket to enable the chance to obtain a mimic casket (which is disabled by default). The elite reward casket has a 1/35 chance of being a mimic, while master reward caskets have a 1/15 chance.",
    "kcKeys": [
     "the mimic"
@@ -11194,6 +11495,28 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Frozen key",
+     "item": 26356,
+     "note": "Opens the frozen door the first time; then it stays open"
+    },
+    {
+     "name": "Antipoison",
+     "item": 2446,
+     "note": "Her smoke phase poisons you"
+    },
+    {
+     "name": "Rope",
+     "item": 954,
+     "note": "Gets you into the dungeon the first time"
+    },
+    {
+     "name": "Climbing boots",
+     "item": 3105,
+     "note": "Needed each trip unless you teleport to Trollheim"
+    }
+   ],
    "description": "Nex is one of Zaros' most powerful followers. She is imprisoned in the Ancient Prison, sealed away beneath the God Wars Dungeon. An immensely powerful entity and one of Zaros's most powerful weapons of war, Nex is a nihil from Freneskae and possesses physical traits of the icyene, demons, aviansie and vampyres.",
    "forms": [
     {
@@ -11790,7 +12113,22 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Giant key",
+     "item": 20754,
+     "note": "Opens the gate the first time, and his chest after each kill"
+    },
+    {
+     "name": "Brass key",
+     "item": 983,
+     "note": "If the route takes the locked shed west of the Cooks' Guild"
+    }
+   ],
    "description": "Obor, the Hill Titan, is the hill giant boss residing in his lair, located behind the locked gates found at the western wall of the hill giant area in the Edgeville Dungeon.",
+   "kcKeys": [
+    "obor chests opened"
+   ],
    "forms": [
     {
      "name": "Obor",
@@ -12251,6 +12589,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Knife or slash weapon",
+     "item": 946,
+     "note": "Cuts the webs blocking her tomb"
+    }
+   ],
    "description": "Sarachnis, the mother of the temple spiders, is a mid-level boss found in the Forthos Dungeon, in a former burial tomb south of the Spider Den.",
    "forms": [
     {
@@ -12494,6 +12839,18 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Antidote++",
+     "item": 5952,
+     "note": "Scorpia and her offspring poison you"
+    },
+    {
+     "name": "Knife or slash weapon",
+     "item": 946,
+     "note": "Cuts the web, if the route takes the Edgeville lever"
+    }
+   ],
    "description": "Scorpia is a large scorpion boss found beneath the scorpion pit in level 53-55 Wilderness. She is notable for dropping one of the three shards that form the malediction ward and odium ward, alongside the crazy archaeologist and chaos fanatic. Killing her at least once is a hard Wilderness Diary task.",
    "forms": [
     {
@@ -13155,6 +13512,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Tortugan shield",
+     "item": 31398,
+     "note": "Its melee hits hard without one, even through prayer"
+    }
+   ],
    "description": "The shellbane gryphon is the boss version of gryphons found in a cave in the centre of the Great Conch, requiring level 51 Slayer and completion of Troubled Tortugans to kill. As a Slayer boss, it may only be killed while on a gryphons Slayer task. Gryphons can be assigned as a slayer task by Vannaka, Chaeldar and Mortimer.",
    "forms": [
     {
@@ -13362,6 +13726,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Dark totem",
+     "item": 19685,
+     "note": "Used on the altar to get in; one per attempt"
+    }
+   ],
    "description": "Skotizo is a demonic boss located beneath the Catacombs of Kourend. He is primarily known for his guaranteed hard clue scroll drops, along with a very high chance of elite clue scrolls. He is also a reliable source of ancient shards.",
    "forms": [
     {
@@ -14176,6 +14547,7 @@
      ]
     ]
    },
+   "bringNote": "Crates at the cove supply a rope, bucket, hammer and harpoon",
    "description": "Tempoross is a cooperative minigame-style boss that is fought using skills rather than combat. 35 Fishing is required to fight it, with players assisting the Spirit Anglers in depleting its energy by fishing for and cooking harpoonfish to be loaded as cannon ammunition, then reducing its essence by fishing for energised fish.",
    "setups": [
     {
@@ -14349,6 +14721,7 @@
      ]
     ]
    },
+   "bringNote": "Nothing: you enter with no items and make your gear inside",
    "description": "The Gauntlet is a solo minigame in Prifddinas in which the player is given a limited amount of time to explore a randomly generated dungeon layout, gather various resources and supplies by skilling and defeating crystalline monsters, all in preparation to defeat the Crystalline Hunllef, which is based upon a deadly wolf-like predator from the elven homeworld of Tarddiad.",
    "note": "You can't bring gear into the Gauntlet: armour and weapons are made inside.",
    "forms": [
@@ -14411,6 +14784,7 @@
      ]
     ]
    },
+   "bringNote": "Nothing: you enter with no items and make your gear inside",
    "description": "The Gauntlet is a solo minigame in Prifddinas in which the player is given a limited amount of time to explore a randomly generated dungeon layout, gather various resources and supplies by skilling and defeating crystalline monsters, all in preparation to defeat the Crystalline Hunllef, which is based upon a deadly wolf-like predator from the elven homeworld of Tarddiad.",
    "note": "You can't bring gear into the Gauntlet: armour and weapons are made inside.",
    "forms": [
@@ -15405,6 +15779,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Blackstone fragment",
+     "item": 28357,
+     "note": "Starts the fight and takes you into the Shadow Realm"
+    }
+   ],
    "description": "The Whisperer is a siren found in the sunken cathedral of the Lassar Undercity, who is encountered during Desert Treasure II - The Fallen Empire. A high-ranking assassin in the Zarosian Empire whose real name was classified, the Whisperer succumbed to the darkness of the blackstone and was transformed into her current state. A stronger variant of her can be fought again after the completion of the quest.",
    "kcExtra": {
     "Awakened": [
@@ -15595,6 +15976,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Poisoned weapon",
+     "item": 5698,
+     "note": "Kills the Athanatos at Verzik; a serpentine helm works too"
+    }
+   ],
    "description": "The Theatre of Blood is a raid located beneath the castle of Ver Sinhaza. It is a large arena used by the ruling vampyres to host blood sports. The only hard requirement to participate in the raid is the completion of the Priest in Peril quest to be able to access Morytania. The raid is featured prominently in the quest A Night at the Theatre and also plays a part in The Blood Moon Rises.",
    "kcExtra": {
     "Entry mode": [
@@ -16101,6 +16489,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Poisoned weapon",
+     "item": 5698,
+     "note": "Kills the Athanatos at Verzik; a serpentine helm works too"
+    }
+   ],
    "description": "Theatre of Blood's Hard Mode is a Theatre of Blood raid with increased difficulty released on 3 June 2021. Similarly to Challenge Mode Chambers of Xeric, the enemies have more health, though their combat stats are usually the same or lower, and the bosses' mechanics are modified.",
    "forms": [
     {
@@ -16597,6 +16992,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Lit sapphire lantern",
+     "item": 4700,
+     "note": "Lures a light creature to take you into the chasm"
+    }
+   ],
    "description": "The Fractured Archive is the fourth raid in Old School RuneScape, released on 20 October 2026. Described by Jagex as the \"toughest raid yet\", the raid is heavily combat-focused, featuring minimal skilling or puzzle elements. Completion of While Guthix Sleeps is required to access the raid, and The Fractured Archive miniquest starts upon attempting to enter the lobby for the first time.",
    "forms": [
     {
@@ -17071,6 +17473,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Facemask",
+     "item": 4164,
+     "note": "Or a gas mask or slayer helmet; the smoke hurts without"
+    }
+   ],
    "description": "The thermonuclear smoke devil, often referred to as thermy, is the boss version of the smoke devil. It requires a minimum of 93 Slayer to damage. Located at the Smoke Devil Dungeon south of Castle Wars, the Thermonuclear smoke devil can only be attacked on a smoke devil task, with the exception of one kill for the Western Provinces Diary (provided that the player has 93 Slayer without boosting).",
    "forms": [
     {
@@ -17460,6 +17869,7 @@
      ]
     ]
    },
+   "bringNote": "The raid hands out its supplies, and a bronze pickaxe",
    "description": "The Tombs of Amascut is a raid set in the Kharidian Desert, within the Jaltevas Pyramid at the necropolis. To participate in the raid, players will have to complete the Beneath Cursed Sands quest.",
    "kcExtra": {
     "Entry mode": [
@@ -18017,6 +18427,7 @@
      ]
     ]
    },
+   "bringNote": "The raid hands out its supplies, and a bronze pickaxe",
    "description": "The Tombs of Amascut at raid level 300 or higher (expert mode), with more and harder invocations active.",
    "forms": [
     {
@@ -18567,6 +18978,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Fire cape",
+     "item": 6570,
+     "note": "Given to TzHaar-Ket-Keh to enter, the first time only"
+    }
+   ],
    "description": "TzKal-Zuk, often referred to as Zuk, is the last monster encountered in the Inferno. It is currently the fourth strongest monster in Old School RuneScape, and the third strongest monster that must be challenged alone.",
    "forms": [
     {
@@ -19878,6 +20296,18 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Antifire potion",
+     "item": 2452,
+     "note": "Against his dragonfire, with a shield or Protect from Magic"
+    },
+    {
+     "name": "Anti-venom",
+     "item": 12905,
+     "note": "His venom dragonfire envenoms you"
+    }
+   ],
    "description": "Vorkath (roughly translated as pathetic failure/weakling/runt in the dragonkin's language) is a draconic boss-monster first encountered during the Dragon Slayer II quest as the penultimate boss. Created by Zorgoth during the Fourth Age's Dragonkin Conflicts, the blue dragon is one of his subjects that has survived his experiments in the laboratory beneath the dragonkin fortress on Ungael.",
    "forms": [
     {
@@ -20083,6 +20513,7 @@
      ]
     ]
    },
+   "bringNote": "The crates there supply the axe, knife, hammer and tinderbox",
    "description": "The Wintertodt is a cooperative minigame-style boss that is fought using skills rather than combat. It is imprisoned behind the Doors of Dinh within the Northern Tundras of Great Kourend. 50 Firemaking is required to fight the Wintertodt, with players assisting the Order of the Sacred Flame by keeping braziers lit and pyromancers alive to defeat it.",
    "setups": [
     {
@@ -20161,6 +20592,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Sanfew serum",
+     "item": 10925,
+     "note": "Cures his poison, which starts at 20, and restores prayer"
+    }
+   ],
    "description": "Yama, the Master of Pacts is a powerful demonic duo-focused boss who dwells in Yama's Domain found in the depths of the Chasm of Fire.",
    "forms": [
     {
@@ -20398,6 +20836,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Pickaxe",
+     "item": 1275,
+     "note": "Mines her once her armour is down, and the tephra"
+    }
+   ],
    "description": "Zalcano is a demon imprisoned beneath Prifddinas that is fought using skilling rather than conventional combat. Being immune to traditional combat damage, players must use their Mining, Smithing, and Runecraft skills to create imbued tephra capable of destroying her stone armour. Once her armour has been destroyed, they must damage her by mining her with a pickaxe.",
    "forms": [
     {
@@ -20563,6 +21008,13 @@
      ]
     ]
    },
+   "bring": [
+    {
+     "name": "Anti-venom",
+     "item": 12905,
+     "note": "His attacks envenom you; a serpentine helm works too"
+    }
+   ],
    "description": "Zulrah is a level 725 solo-only snake boss. Before the player can fight Zulrah, players must have completed Regicide to the point of reaching Port Tyras, as well as having spoken with High Priestess Zul-Harcinqa to offer themselves as the sacrifice in place of the gnome child, as Zul-Gwenwynig will prevent the player from boarding the boat until Zul-Harcinqa allows them to be the sacrifice.",
    "forms": [
     {

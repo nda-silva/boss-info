@@ -170,17 +170,20 @@ class BossListPanel extends JPanel
 			tiles.add(new BossTile(boss, showNames, icons, onSelect));
 		}
 		grid.setLayout(new GridLayout(0, showNames ? 3 : 4, GAP, GAP));
-		refreshKillCounts(killCounts);
+		refreshKillCounts(killCounts, false);
 		filter();
 	}
 
-	void refreshKillCounts(Function<Boss, KillCountInfo> killCounts)
+	/**
+	 * @param live whether the counts changed because of a kill, so a count that went up shows the yellow arrow
+	 */
+	void refreshKillCounts(Function<Boss, KillCountInfo> killCounts, boolean live)
 	{
 		this.killCounts = killCounts;
 		boolean show = config.showKillCounts();
 		for (BossTile tile : tiles)
 		{
-			tile.setKillCount(killCounts.apply(tile.boss).getKills(), show);
+			tile.setKillCount(killCounts.apply(tile.boss).getKills(), show, live);
 		}
 	}
 

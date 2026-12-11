@@ -35,9 +35,17 @@ class Boss
 	String release;
 	String location;
 	/**
-	 * Where "Path to here" leads; null when there is nowhere to go (the Mimic is fought from a clue casket).
+	 * Where "Path to here" leads; null when there is nowhere to go.
 	 */
 	Route route;
+	/**
+	 * Items to carry: what it takes to get in, such as keys, and what the fight calls for, such as antipoison.
+	 */
+	List<BringItem> bring = new ArrayList<>();
+	/**
+	 * Shown on the Bring card instead of items, e.g. when the activity hands out its own tools.
+	 */
+	String bringNote;
 	String description;
 	/**
 	 * Shown instead of gear setups, e.g. for the Gauntlet where no gear can be brought in.
@@ -150,6 +158,19 @@ class Boss
 			.replace('-', ' ')
 			.replaceAll("\\s+", " ")
 			.trim();
+	}
+
+	/**
+	 * An item to carry and what it is for.
+	 */
+	static class BringItem
+	{
+		String name;
+		/**
+		 * The item whose icon is shown, standing for the kind when any of several will do (a bronze axe for any axe).
+		 */
+		int item;
+		String note;
 	}
 
 	/**

@@ -132,12 +132,6 @@ public class BossDataTest
 	{
 		for (Boss boss : repository.getBosses())
 		{
-			if (boss.id.equals("MIMIC"))
-			{
-				// fought from a clue casket: nowhere to go
-				assertNull(boss.route);
-				continue;
-			}
 			assertNotNull(boss.id + " has no route", boss.route);
 			assertFalse(boss.id, boss.route.name == null || boss.route.name.isEmpty());
 			List<WorldPoint> points = boss.route.worldPoints();
@@ -151,6 +145,48 @@ public class BossDataTest
 		// instanced: the route stops at the ice chunks before Vorkath
 		assertEquals(new WorldPoint(2271, 4052, 0), boss("VORKATH").route.worldPoints().get(0));
 		assertEquals(4, boss("ABYSSAL_SIRE").route.points.size());
+		// the strange casket is upstairs in Watson's house
+		assertEquals(1, boss("MIMIC").route.worldPoints().get(0).getPlane());
+	}
+
+	@Test
+	public void bring()
+	{
+		int withItems = 0;
+		for (Boss boss : repository.getBosses())
+		{
+			assertFalse(boss.id + " has both items and a note", !boss.bring.isEmpty() && boss.bringNote != null);
+			if (boss.bringNote != null)
+			{
+				assertShortNote(boss.id, boss.bringNote);
+			}
+			for (Boss.BringItem item : boss.bring)
+			{
+				assertFalse(boss.id, item.name == null || item.name.isEmpty());
+				assertTrue(boss.id + " / " + item.name, item.item > 0);
+				assertShortNote(boss.id + " / " + item.name, item.note);
+			}
+			withItems += boss.bring.isEmpty() ? 0 : 1;
+		}
+		assertTrue("bosses with items: " + withItems, withItems > 30);
+
+		List<Boss.BringItem> bryophyta = boss("BRYOPHYTA").bring;
+		assertEquals("Mossy key", bryophyta.get(0).name);
+		assertEquals(22374, bryophyta.get(0).item);
+		List<Integer> items = new ArrayList<>();
+		for (Boss.BringItem item : bryophyta)
+		{
+			items.add(item.item);
+		}
+		// bronze axe, antipoison(4), brass key, knife
+		assertTrue(items.toString(), items.containsAll(List.of(1351, 2446, 983, 946)));
+		assertTrue(boss("WINTERTODT").bring.isEmpty());
+		assertNotNull(boss("WINTERTODT").bringNote);
+	}
+
+	private static void assertShortNote(String what, String note)
+	{
+		assertTrue(what + ": " + note, note != null && !note.isEmpty() && note.length() <= 60 && !note.endsWith("."));
 	}
 
 	@Test
@@ -242,6 +278,9 @@ public class BossDataTest
 		assertTrue(boss("BARROWS_CHESTS").killCountKeys().contains("barrows chests"));
 		assertTrue(boss("LUNAR_CHESTS").killCountKeys().contains("lunar chest"));
 		assertTrue(boss("THE_CORRUPTED_GAUNTLET").killCountKeys().contains("corrupted gauntlet"));
+		// since June 2025 the game counts these two when their chest is opened
+		assertTrue(boss("BRYOPHYTA").killCountKeys().contains(KillCounts.key("Bryophyta chests opened")));
+		assertTrue(boss("OBOR").killCountKeys().contains(KillCounts.key("Obor chests opened")));
 
 		assertEquals("barrows chests", KillCounts.key("Barrows chest"));
 		assertEquals("theatre of blood hard mode", KillCounts.key("Theatre of Blood: Hard Mode"));
@@ -255,6 +294,7 @@ public class BossDataTest
 		assertKillCount("Your subdued Wintertodt count is: <col=ff0000>4</col>.", "Wintertodt", "4");
 		assertKillCount("Your Gauntlet completion count is: <col=ff0000>12</col>.", "Gauntlet", "12");
 		assertKillCount("Your Barrows chest count is: <col=ff0000>277</col>.", "Barrows chest", "277");
+		assertKillCount("Your Bryophyta chests opened count is: <col=ff0000>2</col>.", "Bryophyta chests opened", "2");
 		assertNull(match("Your reward is: <col=ff0000>5</col>."));
 	}
 

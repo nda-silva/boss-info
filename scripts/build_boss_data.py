@@ -63,7 +63,10 @@ BOSSES = {
                            monsters=["Ahrim the Blighted", "Dharok the Wretched", "Guthan the Infested",
                                      "Karil the Tainted", "Torag the Corrupted", "Verac the Defiled"]),
     "BRUTUS": dict(name="Brutus", category=OTHER, page="Brutus"),
-    "BRYOPHYTA": dict(name="Bryophyta", category=OTHER, page="Bryophyta", strategy=None),
+    # Since June 2025 Bryophyta and Obor only count a kill when their chest is opened with the key: "Your Bryophyta
+    # chests opened count is: [number]." (OSRS Wiki, Chest (Bryophyta's lair)); Obor's chest is assumed to say the same.
+    "BRYOPHYTA": dict(name="Bryophyta", category=OTHER, page="Bryophyta", strategy=None,
+                      kc=["bryophyta chests opened"]),
     "CALLISTO": dict(name="Callisto", category=WILDY, page="Callisto"),
     "CALVARION": dict(name="Calvar'ion", category=WILDY, page="Calvar'ion",
                       location="Skeletal Tomb (level 21 Wilderness)"),
@@ -110,7 +113,7 @@ BOSSES = {
     "NEX": dict(name="Nex", category=GWD, page="Nex", location="Ancient Prison (God Wars Dungeon)"),
     "NIGHTMARE": dict(name="The Nightmare", category=OTHER, page="The Nightmare", kc=["the nightmare"]),
     "PHOSANIS_NIGHTMARE": dict(name="Phosani's Nightmare", category=OTHER, page="Phosani's Nightmare"),
-    "OBOR": dict(name="Obor", category=OTHER, page="Obor", strategy=None),
+    "OBOR": dict(name="Obor", category=OTHER, page="Obor", strategy=None, kc=["obor chests opened"]),
     "PHANTOM_MUSPAH": dict(name="Phantom Muspah", category=OTHER, page="Phantom Muspah"),
     "SARACHNIS": dict(name="Sarachnis", category=OTHER, page="Sarachnis"),
     "SCORPIA": dict(name="Scorpia", category=WILDY, page="Scorpia"),
@@ -251,6 +254,9 @@ ROUTES = {
     "LUNAR_CHESTS": ("Neypotzli entrance", [(1440, 9615, 1)]),
     "MAD_ANGEL": ("Ardeaglais", [(2536, 2209, 0)]),
     "MAGGOT_KING": ("Maggot King's lair entrance", [(2678, 7850, 0)]),
+    # The strange casket is upstairs at 1646 3570 1 (OSRS Wiki, Strange casket); this is the top of the east stairs.
+    # Shortest Path's tables have no stairs in this house, Reimagined World Map's passages do.
+    "MIMIC": ("Watson's house (strange casket, upstairs)", [(1647, 3572, 1)]),
     "NEX": ("God Wars Dungeon (frozen door)", [(2886, 5280, 2)]),
     "NIGHTMARE": ("Sisterhood Sanctuary (under Slepe)", [(3808, 9700, 1)]),
     "PHOSANIS_NIGHTMARE": ("Sisterhood Sanctuary (under Slepe)", [(3808, 9700, 1)]),
@@ -287,8 +293,137 @@ ROUTES = {
     "ZALCANO": ("Zalcano (beneath Prifddinas)", [(3033, 6068, 0)]),
     "ZULRAH": ("Zul-Andra", [(2196, 3056, 0)]),
 }
-# Bosses with nowhere to go: the Mimic is fought from a clue casket.
-NO_ROUTE = {"MIMIC"}
+# Bosses with nowhere to go. None today: the Mimic, once fought straight from a clue casket, is now fought by
+# showing a mimic casket to the strange casket in Watson's house.
+NO_ROUTE = set()
+
+# What to carry, shown as the boss's "Bring" list: (name, wiki page of the item whose icon is shown, what it is for,
+# at most 60 characters). Items needed to get in (keys, tools, things handed over) and items the fight calls for
+# (antipoison against a boss that poisons, an axe for Bryophyta's growthlings); not gear, food or potions everyone
+# brings. From each boss's OSRS Wiki page and strategy guide (2026-12). Route plugins plan some ways in without
+# knowing they are locked (Reimagined World Map goes through the brass key shed), so an item needed on one way only
+# is listed with that way named.
+_GWD_ROPE = ("Rope", "Rope", "Gets you into the dungeon the first time")
+_GWD_BOOTS = ("Climbing boots", "Climbing boots", "Needed each trip unless you teleport to Trollheim")
+_EDGEVILLE_LEVER_WEB = ("Knife or slash weapon", "Knife", "Cuts the web, if the route takes the Edgeville lever")
+_BRASS_KEY = ("Brass key", "Brass key", "If the route takes the locked shed west of the Cooks' Guild")
+_WATERBIRTH = [
+    ("Pet rock", "Pet rock", "Stands in for a partner on the door buttons"),
+    ("Rune thrownaxe", "Rune thrownaxe", "Its special opens the doors when you have no partner"),
+    ("Antidote++", "Antidote++(4)", "Spinolyps around the kings poison you"),
+]
+_VERZIK = [("Poisoned weapon", "Dragon dagger(p++)", "Kills the Athanatos at Verzik; a serpentine helm works too")]
+BRING = {
+    "ALCHEMICAL_HYDRA": [
+        ("Boots of stone", "Boots of stone", "Or granite boots; the heat hurts unless Elite Kebos diary"),
+        ("Antidote++", "Antidote++(4)", "The Hydra poisons you; cooked moonlight antelope also cures"),
+    ],
+    "ARAXXOR": [("Anti-venom", "Anti-venom(4)", "His attacks and acid pools envenom you")],
+    "BARROWS_CHESTS": [("Spade", "Spade", "Dig on each mound to enter the brothers' crypts")],
+    "BRYOPHYTA": [
+        ("Mossy key", "Mossy key", "Opens the gate the first time, and her chest after each kill"),
+        ("Axe", "Bronze axe", "Only an axe or secateurs kills her growthlings"),
+        ("Antipoison", "Antipoison(4)", "She poisons on members' worlds"),
+        _BRASS_KEY,
+        ("Knife or slash weapon", "Knife", "Cuts the sewer web, if the route takes the Varrock manhole"),
+    ],
+    "CERBERUS": [("Dusty key", "Dusty key", "For the Taverley Dungeon gate; the 70 Agility pipe skips it")],
+    "CHAOS_ELEMENTAL": [_EDGEVILLE_LEVER_WEB],
+    "COMMANDER_ZILYANA": [
+        ("Ropes", "Rope", "Three the first time: one for the dungeon, two for her side"),
+        _GWD_BOOTS,
+    ],
+    "DAGANNOTH_PRIME": _WATERBIRTH,
+    "DAGANNOTH_REX": _WATERBIRTH,
+    "DAGANNOTH_SUPREME": _WATERBIRTH,
+    "DERANGED_ARCHAEOLOGIST": [
+        ("Axe", "Bronze axe", "Chops the swamp vine on the way to him"),
+        ("Rake", "Rake", "Clears small vines, if the route crosses the whole swamp"),
+    ],
+    "DOOM_OF_MOKHAIOTL": [("Anti-venom", "Anti-venom(4)", "The Doom envenoms you")],
+    "GENERAL_GRAARDOR": [
+        ("Hammer", "Hammer", "Bangs open the big door; any warhammer works too"),
+        _GWD_ROPE,
+        _GWD_BOOTS,
+    ],
+    "GIANT_MOLE": [
+        ("Spade", "Spade", "Dig a mole hill in Falador Park to get in"),
+        ("Light source", "Bullseye lantern", "The dark tunnels hurt you without one"),
+    ],
+    "GROTESQUE_GUARDIANS": [
+        ("Brittle key", "Brittle key", "Unlocks the gate to the roof the first time"),
+        ("Rock hammer", "Rock hammer", "Finishes them off; a granite hammer works too"),
+    ],
+    "HESPORI": [
+        ("Hespori seed", "Hespori seed", "Plant it with a seed dibber; it grows for 22 to 32 hours"),
+        ("Spade", "Spade", "Digging up the grown plant wakes Hespori"),
+        ("Antipoison", "Antipoison(4)", "Hespori poisons you"),
+    ],
+    "KALPHITE_QUEEN": [
+        ("Ropes", "Rope", "Two to get down to her; they stay with the Hard Desert diary"),
+        ("Antipoison", "Antipoison(4)", "Her guardians and soldiers on the way poison you"),
+    ],
+    "KING_BLACK_DRAGON": [
+        ("Anti-dragon shield", "Anti-dragon shield", "Or an antifire potion, against his dragonfire"),
+        ("Antipoison", "Antipoison(4)", "His poison breath poisons you"),
+    ],
+    "KREEARRA": [
+        ("Crossbow", "Bronze crossbow", "Any crossbow, to grapple across to Armadyl's side"),
+        ("Mith grapple", "Mith grapple", "Fired from the crossbow; needs 70 Ranged"),
+        _GWD_ROPE,
+        _GWD_BOOTS,
+    ],
+    "KRIL_TSUTSAROTH": [
+        ("Antidote++", "Antidote++(4)", "His melee poisons you, even through Protect from Melee"),
+        _GWD_ROPE,
+        _GWD_BOOTS,
+    ],
+    "MAGGOT_KING": [("Antipoison", "Antipoison(4)", "Its green spit poisons you")],
+    "MIMIC": [("Mimic casket", "Mimic", "Show it to the strange casket upstairs in Watson's house")],
+    "NEX": [
+        ("Frozen key", "Frozen key (The Frozen Door)", "Opens the frozen door the first time; then it stays open"),
+        ("Antipoison", "Antipoison(4)", "Her smoke phase poisons you"),
+        _GWD_ROPE,
+        _GWD_BOOTS,
+    ],
+    "OBOR": [
+        ("Giant key", "Giant key", "Opens the gate the first time, and his chest after each kill"),
+        _BRASS_KEY,
+    ],
+    "SARACHNIS": [("Knife or slash weapon", "Knife", "Cuts the webs blocking her tomb")],
+    "SCORPIA": [
+        ("Antidote++", "Antidote++(4)", "Scorpia and her offspring poison you"),
+        _EDGEVILLE_LEVER_WEB,
+    ],
+    "SHELLBANE_GRYPHON": [("Tortugan shield", "Tortugan shield", "Its melee hits hard without one, even through prayer")],
+    "SKOTIZO": [("Dark totem", "Dark totem", "Used on the altar to get in; one per attempt")],
+    "THE_FRACTURED_ARCHIVE": [("Lit sapphire lantern", "Sapphire lantern", "Lures a light creature to take you into the chasm")],
+    "THE_WHISPERER": [("Blackstone fragment", "Blackstone fragment", "Starts the fight and takes you into the Shadow Realm")],
+    "THEATRE_OF_BLOOD": _VERZIK,
+    "THEATRE_OF_BLOOD_HARD_MODE": _VERZIK,
+    "THERMONUCLEAR_SMOKE_DEVIL": [("Facemask", "Facemask", "Or a gas mask or slayer helmet; the smoke hurts without")],
+    "TZKAL_ZUK": [("Fire cape", "Fire cape", "Given to TzHaar-Ket-Keh to enter, the first time only")],
+    "VORKATH": [
+        ("Antifire potion", "Antifire potion(4)", "Against his dragonfire, with a shield or Protect from Magic"),
+        ("Anti-venom", "Anti-venom(4)", "His venom dragonfire envenoms you"),
+    ],
+    "YAMA": [("Sanfew serum", "Sanfew serum(4)", "Cures his poison, which starts at 20, and restores prayer")],
+    "ZALCANO": [("Pickaxe", "Rune pickaxe", "Mines her once her armour is down, and the tephra")],
+    "ZULRAH": [("Anti-venom", "Anti-venom(4)", "His attacks envenom you; a serpentine helm works too")],
+}
+# Bosses whose Bring card has no items but more to say than "nothing special": the activity hands out its tools.
+BRING_NOTES = {
+    "CHAMBERS_OF_XERIC": "The raid supplies its tools and potions",
+    "CHAMBERS_OF_XERIC_CHALLENGE_MODE": "The raid supplies its tools and potions",
+    "DUKE_SUCELLUS": "The asylum supplies the poison ingredients and a pickaxe",
+    "LUNAR_CHESTS": "Neypotzli supplies food, potions and tools",
+    "TEMPOROSS": "Crates at the cove supply a rope, bucket, hammer and harpoon",
+    "THE_GAUNTLET": "Nothing: you enter with no items and make your gear inside",
+    "THE_CORRUPTED_GAUNTLET": "Nothing: you enter with no items and make your gear inside",
+    "TOMBS_OF_AMASCUT": "The raid hands out its supplies, and a bronze pickaxe",
+    "TOMBS_OF_AMASCUT_EXPERT": "The raid hands out its supplies, and a bronze pickaxe",
+    "WINTERTODT": "The crates there supply the axe, knife, hammer and tinderbox",
+}
 
 # Generic wiki pages (sets, groups of items) -> an item to show the icon of.
 ITEM_ALIASES = {
@@ -863,11 +998,40 @@ def route(key):
     return dict(name=name, points=[list(p) for p in points])
 
 
+def short_note(text):
+    """Notes are read at a glance: at most 60 characters, no full stop."""
+    return bool(text) and len(text) <= 60 and not text.endswith(".")
+
+
+def check_bring():
+    """BRING entries must be complete; a boss has items or a note, not both."""
+    for key, items in BRING.items():
+        if not items:
+            raise SystemExit("%s: empty BRING list (leave the boss out, or give it a BRING_NOTES line)" % key)
+        if key in BRING_NOTES:
+            raise SystemExit("%s: in both BRING and BRING_NOTES" % key)
+        for entry in items:
+            name, icon, note = entry
+            if not name or not icon or not short_note(note):
+                raise SystemExit("%s: BRING entry %r needs a name, an icon page and a note of at most 60 "
+                                 "characters without a full stop" % (key, entry))
+    for key, note in BRING_NOTES.items():
+        if not short_note(note):
+            raise SystemExit("%s: BRING_NOTES line %r: at most 60 characters, without a full stop" % (key, note))
+
+
+def bring(key, ids):
+    """The boss's BRING entries as [{name, item, note}], item being the icon's item id."""
+    return [dict(name=name, item=ids[icon], note=note) for name, icon, note in BRING.get(key, [])]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    unknown = (set(ROUTES) | NO_ROUTE) - set(BOSSES)
+    unknown = (set(ROUTES) | NO_ROUTE | set(BRING) | set(BRING_NOTES)) - set(BOSSES)
     if unknown:
-        raise SystemExit("ROUTES or NO_ROUTE names unknown bosses: %s" % ", ".join(sorted(unknown)))
+        raise SystemExit("ROUTES, NO_ROUTE, BRING or BRING_NOTES name unknown bosses: %s"
+                         % ", ".join(sorted(unknown)))
+    check_bring()
     ap.add_argument("--cache", help="directory to cache wiki API answers in")
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
@@ -928,6 +1092,17 @@ def main():
             missing.add(page)
         ids[page] = iid
 
+    bring_pages = {icon for items in BRING.values() for _, icon, _ in items}
+    print("Resolving %d Bring icons..." % len(bring_pages))
+    bring_items = wiki.pages(bring_pages)
+    bring_ids = {}
+    for page in bring_pages:
+        resolved, fragment, text = bring_items[page]
+        iid = item_id(text, fragment) if text else None
+        if iid is None:
+            raise SystemExit("BRING icon page %r has no item id on the wiki" % page)
+        bring_ids[page] = iid
+
     out_bosses = []
     item_ids = {}
     for b in bosses:
@@ -976,6 +1151,8 @@ def main():
             release=release(b["text"]) if b["text"] else None,
             location=cfg.get("location") or pick(location),
             route=route(b["key"]),
+            bring=bring(b["key"], bring_ids),
+            bringNote=BRING_NOTES.get(b["key"]),
             description=cfg.get("description") or pick(intro),
             note=cfg.get("note"),
             kcKeys=cfg.get("kc", []),

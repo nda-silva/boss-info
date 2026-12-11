@@ -70,6 +70,8 @@ public class BossInfoPlugin extends Plugin
 	// set on the Swing thread, read on the client thread
 	private volatile boolean panelOpen;
 	private final AtomicBoolean refreshQueued = new AtomicBoolean();
+	// whether a queued refresh includes a kill, so counts that went up get the yellow arrow
+	private final AtomicBoolean liveRefresh = new AtomicBoolean();
 
 	@Provides
 	BossInfoConfig provideConfig(ConfigManager configManager)
@@ -124,7 +126,7 @@ public class BossInfoPlugin extends Plugin
 
 		if (killCounts.recordKillCountMessage(event.getMessage()))
 		{
-			queueRefresh();
+			queueRefresh(true);
 		}
 	}
 
@@ -134,7 +136,8 @@ public class BossInfoPlugin extends Plugin
 		String group = event.getGroup();
 		if (KillCounts.RUNELITE_KC_GROUP.equals(group) || KillCounts.RUNELITE_PB_GROUP.equals(group))
 		{
-			queueRefresh();
+			// Chat Commands saving a kill count from the same message
+			queueRefresh(KillCounts.RUNELITE_KC_GROUP.equals(group));
 			return;
 		}
 		if (!BossInfoConfig.GROUP.equals(group) || panel == null)
@@ -145,7 +148,7 @@ public class BossInfoPlugin extends Plugin
 		String key = event.getKey();
 		if (key.startsWith(KillCounts.KC_KEY_PREFIX))
 		{
-			queueRefresh();
+			queueRefresh(true);
 		}
 		else if (key.equals("showNames") || key.equals("showKillCounts"))
 		{
@@ -171,7 +174,7 @@ public class BossInfoPlugin extends Plugin
 		else if (key.equals("hiscoreLookup"))
 		{
 			killCounts.clearHiscores();
-			queueRefresh();
+			queueRefresh(false);
 			if (panelOpen)
 			{
 				lookUpHiscores();
@@ -183,7 +186,7 @@ public class BossInfoPlugin extends Plugin
 	public void onRuneScapeProfileChanged(RuneScapeProfileChanged event)
 	{
 		killCounts.clearHiscores();
-		queueRefresh();
+		queueRefresh(false);
 		if (panelOpen)
 		{
 			lookUpHiscores();
@@ -202,7 +205,7 @@ public class BossInfoPlugin extends Plugin
 	private void onPanelOpened()
 	{
 		panelOpen = true;
-		queueRefresh();
+		queueRefresh(false);
 		lookUpHiscores();
 	}
 
@@ -257,7 +260,7 @@ public class BossInfoPlugin extends Plugin
 					return;
 				}
 				killCounts.setHiscores(name, endpoint, result);
-				queueRefresh();
+				queueRefresh(false);
 			});
 			return true;
 		});
@@ -265,19 +268,30 @@ public class BossInfoPlugin extends Plugin
 
 	/**
 	 * Refreshes the panel's kill counts once, however many changes arrive at the same time.
+	 *
+	 * @param live whether the change is a kill just made, rather than hiscores or another account's counts
 	 */
-	private void queueRefresh()
+	private void queueRefresh(boolean live)
 	{
-		if (panel == null || !refreshQueued.compareAndSet(false, true))
+		if (panel == null)
+		{
+			return;
+		}
+		if (live)
+		{
+			liveRefresh.set(true);
+		}
+		if (!refreshQueued.compareAndSet(false, true))
 		{
 			return;
 		}
 		SwingUtilities.invokeLater(() ->
 		{
 			refreshQueued.set(false);
+			boolean animate = liveRefresh.getAndSet(false);
 			if (panel != null)
 			{
-				panel.refreshKillCounts();
+				panel.refreshKillCounts(animate);
 			}
 		});
 	}
