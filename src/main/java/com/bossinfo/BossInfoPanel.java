@@ -2,7 +2,6 @@ package com.bossinfo;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import javax.swing.JPanel;
 import net.runelite.client.ui.ColorScheme;
@@ -32,7 +31,7 @@ class BossInfoPanel extends PluginPanel
 	 * @param devTools whether to show the developer mode tools, such as the button that plays the kill arrow
 	 */
 	BossInfoPanel(BossRepository repository, BossInfoConfig config, IconSource icons,
-		Function<Boss, KillCountInfo> killCounts, Consumer<GearTier> tierSaver, Waypoints waypoints,
+		Function<Boss, KillCountInfo> killCounts, GearPrefs gearPrefs, Waypoints waypoints,
 		Runnable onOpen, Runnable onClose, boolean devTools)
 	{
 		super(false);
@@ -45,7 +44,7 @@ class BossInfoPanel extends PluginPanel
 
 		listPanel = new BossListPanel(repository.getBosses(), config, icons, this::showBoss,
 			() -> showFeedback(null), devTools);
-		detailPanel = new BossDetailPanel(repository, icons, config, tierSaver, waypoints, this::showList,
+		detailPanel = new BossDetailPanel(repository, icons, gearPrefs, waypoints, this::showList,
 			this::showFeedback, devTools);
 		feedbackPanel = new FeedbackPanel(this::closeFeedback);
 
@@ -122,5 +121,16 @@ class BossInfoPanel extends PluginPanel
 	void setTier(GearTier tier)
 	{
 		detailPanel.setTier(tier);
+	}
+
+	/**
+	 * Shows the open boss again from the saved settings, as after a switch of RuneLite profile.
+	 */
+	void reloadBoss()
+	{
+		if (showingDetail && detailPanel.getBoss() != null)
+		{
+			detailPanel.show(detailPanel.getBoss(), killCounts);
+		}
 	}
 }

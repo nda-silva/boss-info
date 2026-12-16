@@ -37,7 +37,7 @@ class BossListPanel extends JPanel
 	private final Consumer<Boss> onSelect;
 
 	private final IconTextField search = new IconTextField();
-	private final JComboBox<BossCategory> category = new JComboBox<>(BossCategory.values());
+	private final JComboBox<BossCategory> category = new Dropdown<>(BossCategory.values());
 	private final JPanel grid = new JPanel();
 	private final JLabel empty = Ui.centered(Ui.label("No bosses match your search.",
 		FontManager.getRunescapeSmallFont(), ColorScheme.LIGHT_GRAY_COLOR));
@@ -118,7 +118,7 @@ class BossListPanel extends JPanel
 		JButton feedback = new JButton("Suggestions & feedback");
 		feedback.setFocusable(false);
 		feedback.setToolTipText("Suggest an idea, a missing boss or report wrong info");
-		feedback.addActionListener(e -> onFeedback.run());
+		feedback.addActionListener(Ui.singleClick(onFeedback));
 		JPanel footer = new JPanel(new BorderLayout());
 		footer.setOpaque(false);
 		footer.setBorder(new EmptyBorder(10, 0, 0, 0));
@@ -138,7 +138,7 @@ class BossListPanel extends JPanel
 		JButton button = new JButton("Test kill animation");
 		button.setFocusable(false);
 		button.setToolTipText("Developer mode only: plays the arrow shown when a kill count goes up");
-		button.addActionListener(e -> play.run());
+		button.addActionListener(Ui.singleClick(play));
 		return button;
 	}
 

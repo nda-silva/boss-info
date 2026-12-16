@@ -59,7 +59,8 @@ public interface BossInfoConfig extends Config
 		keyName = GEAR_TIER_KEY,
 		name = "Gear tier",
 		description = "Which tier of the wiki's gear options to show: the best listed (high), the last listed (low),"
-			+ " or the middle one. Also changed from the panel.",
+			+ " or the middle one. Also changed from the panel. Setups where you picked your own items show your"
+			+ " Custom gear instead.",
 		position = 5
 	)
 	default GearTier gearTier()

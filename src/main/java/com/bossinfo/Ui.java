@@ -1,9 +1,11 @@
 package com.bossinfo;
 
+import java.awt.AWTEvent;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.EventQueue;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -11,6 +13,7 @@ import java.awt.Image;
 import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Area;
@@ -125,6 +128,10 @@ final class Ui
 		return fillWidth(row);
 	}
 
+	/**
+	 * Acts on a left click, but not on the second click of a double click: the first click may have moved this
+	 * under the pointer, such as when closing a slot's options makes the gear card shorter.
+	 */
 	static void onClick(JComponent component, Runnable action)
 	{
 		component.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -133,12 +140,27 @@ final class Ui
 			@Override
 			public void mouseReleased(MouseEvent e)
 			{
-				if (e.getButton() == MouseEvent.BUTTON1 && component.contains(e.getPoint()))
+				if (e.getButton() == MouseEvent.BUTTON1 && e.getClickCount() == 1 && component.contains(e.getPoint()))
 				{
 					action.run();
 				}
 			}
 		});
+	}
+
+	/**
+	 * A button's action, skipped for the second click of a double click, as in {@link #onClick}.
+	 */
+	static ActionListener singleClick(Runnable action)
+	{
+		return e ->
+		{
+			AWTEvent current = EventQueue.getCurrentEvent();
+			if (!(current instanceof MouseEvent) || ((MouseEvent) current).getClickCount() <= 1)
+			{
+				action.run();
+			}
+		};
 	}
 
 	static void openWiki(String page)
@@ -147,10 +169,40 @@ final class Ui
 		{
 			return;
 		}
-		HttpUrl url = HttpUrl.get(WIKI_URL).newBuilder()
+		LinkBrowser.browse(wikiUrl(page));
+	}
+
+	static String wikiUrl(String page)
+	{
+		return HttpUrl.get(WIKI_URL).newBuilder()
 			.addPathSegments(page.replace(' ', '_'))
-			.build();
-		LinkBrowser.browse(url.toString());
+			.build()
+			.toString();
+	}
+
+	static void openWikiItem(String name, int itemId)
+	{
+		if (itemId < 0)
+		{
+			openWiki(name);
+			return;
+		}
+		LinkBrowser.browse(wikiItemUrl(name, itemId));
+	}
+
+	/**
+	 * An item's page, found by its id as RuneLite's wiki plugin does: a name such as "Slayer helmet (i) (on kalphite
+	 * task only)" is no page title.
+	 */
+	static String wikiItemUrl(String name, int itemId)
+	{
+		return HttpUrl.get(WIKI_URL).newBuilder()
+			.addPathSegment("Special:Lookup")
+			.addQueryParameter("type", "item")
+			.addQueryParameter("id", String.valueOf(itemId))
+			.addQueryParameter("name", name)
+			.build()
+			.toString();
 	}
 
 	static String number(int value)

@@ -186,6 +186,7 @@
    "setups": [
     {
      "name": "Phase 1 Melee",
+     "key": "phase-1-melee",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -241,6 +242,7 @@
     },
     {
      "name": "Phase 1 Magic",
+     "key": "phase-1-magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -283,6 +285,7 @@
     },
     {
      "name": "Phase 1 Ranged",
+     "key": "phase-1-ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -305,7 +308,7 @@
       "weapon": [
        "Scorching bow",
        "Bow of Faerdhinen",
-       "Toxic blowpipe / amethyst dart",
+       "Toxic blowpipe (with amethyst darts or better)",
        "Webweaver bow / Craw's bow",
        "Crystal bow"
       ],
@@ -330,6 +333,7 @@
     },
     {
      "name": "Phase 1 Melee #2",
+     "key": "phase-1-melee-2",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -385,6 +389,7 @@
     },
     {
      "name": "Phase 2 Melee - DPS",
+     "key": "phase-2-melee-dps",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -456,6 +461,7 @@
     },
     {
      "name": "Phase 2 Other Melee Weapons",
+     "key": "phase-2-other-melee-weapons",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -533,6 +539,7 @@
     },
     {
      "name": "Phase 2 Magic",
+     "key": "phase-2-magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -588,6 +595,7 @@
     },
     {
      "name": "Phase 2 Ranged",
+     "key": "phase-2-ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -613,8 +621,8 @@
       "weapon": [
        "Scorching bow",
        "Twisted bow",
-       "Toxic blowpipe / Dragon darts",
-       "Bow of Faerdhinen / Crystal armour",
+       "Toxic blowpipe (Dragon darts)",
+       "Bow of Faerdhinen (With Crystal armour)",
        "Toxic blowpipe"
       ],
       "body": [
@@ -836,6 +844,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -901,14 +910,14 @@
        "Boots of Brimstone"
       ],
       "ring": [
-       "Lightbearer / Zaryte crossbow",
+       "Lightbearer (with a Zaryte crossbow switch)",
        "Venator ring",
        "Ring of the gods (i)",
        "Ring of suffering (i)",
        "Archers ring (i)"
       ],
       "special": [
-       "Zaryte crossbow / Ruby bolts (e)",
+       "Zaryte crossbow (Ruby bolts (e))",
        "Tonalztics of Ralos",
        "Toxic blowpipe",
        "Dragon warhammer"
@@ -917,6 +926,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -1060,6 +1070,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Inquisitor's great helm / Torva full helm",
@@ -1250,17 +1261,19 @@
    "setups": [
     {
      "name": "Araxyte weapon",
+     "key": "araxyte-weapon",
      "slots": {
       "weapon": [
-       "Ascension crossbows / Ascension bolts",
+       "Ascension crossbows (with Ascension bolts)",
        "Noxious halberd",
-       "Hunters' sunlight crossbow / Moonlight antler bolts / Karil's crossbow / Bolt rack / Heavy ballista / Dragon javelin",
-       "Rune crossbow / Broad bolts"
+       "Hunters' sunlight crossbow (with Moonlight antler bolts) / Karil's crossbow (with Bolt rack) / Heavy ballista (with Dragon javelin)",
+       "Rune crossbow (with Broad bolts)"
       ]
      }
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i)"
@@ -1326,6 +1339,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)"
@@ -1439,6 +1453,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -1519,6 +1534,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -1582,7 +1598,7 @@
        "Moonclan boots"
       ],
       "ring": [
-       "Ring of shadows / (uncharged)",
+       "Ring of shadows / Ring of shadows (uncharged)",
        "Explorer's ring 4",
        "Beacon ring / Lunar ring",
        "Ring of wealth (i)"
@@ -1815,6 +1831,7 @@
    "setups": [
     {
      "name": "Magic (Low level)",
+     "key": "magic-low-level",
      "slots": {
       "head": [
        "Barrows helm",
@@ -1882,6 +1899,7 @@
     },
     {
      "name": "Magic equipment",
+     "key": "magic-equipment",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -1955,6 +1973,7 @@
     },
     {
      "name": "Ranged (Ahrim)",
+     "key": "ranged-ahrim",
      "slots": {
       "head": [
        "Masori mask (f) / Masori mask",
@@ -2077,6 +2096,7 @@
    "setups": [
     {
      "name": "Melee (free-to-play)",
+     "key": "melee-free-to-play",
      "slots": {
       "head": [
        "Rune full helm",
@@ -2131,6 +2151,7 @@
     },
     {
      "name": "Ranged (free-to-play)",
+     "key": "ranged-free-to-play",
      "slots": {
       "head": [
        "Coif",
@@ -2175,6 +2196,7 @@
     },
     {
      "name": "Magic (free-to-play)",
+     "key": "magic-free-to-play",
      "slots": {
       "head": [
        "Blue wizard hat / Wizard hat"
@@ -2207,6 +2229,7 @@
     },
     {
      "name": "Melee (high level)",
+     "key": "melee-high-level",
      "slots": {
       "head": [
        "Torva full helm / Dharok's helm",
@@ -2420,6 +2443,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -2441,8 +2465,8 @@
        "Amulet of power"
       ],
       "ammo": [
-       "Rada's blessing 4 / Webweaver / Craw's bow",
-       "God blessing / Rada's blessing 3/2 / Webweaver / Craw's bow",
+       "Rada's blessing 4 (if using Webweaver/Craw's bow)",
+       "God blessing / Rada's blessing 3/2 (if using Webweaver/Craw's bow)",
        "Ruby dragon bolts (e) / Ruby bolts (e)",
        "Amethyst arrow / Rune arrow",
        "Broad bolts / Adamant bolts"
@@ -2482,7 +2506,7 @@
        "Snakeskin boots"
       ],
       "ring": [
-       "Ring of shadows / (uncharged)",
+       "Ring of shadows / Ring of shadows (uncharged)",
        "Explorer's ring",
        "Ring of wealth (i)"
       ],
@@ -2493,6 +2517,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -2662,6 +2687,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Helm of Neitiznot / Zombie helmet",
@@ -2820,6 +2846,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -2894,6 +2921,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -3099,6 +3127,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Torva full helm / Oathplate helm",
@@ -3166,6 +3195,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Masori mask (f) / Masori mask",
@@ -3234,6 +3264,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -3292,6 +3323,7 @@
     },
     {
      "name": "Tekton",
+     "key": "tekton",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -3305,6 +3337,7 @@
     },
     {
      "name": "Vespula",
+     "key": "vespula",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
@@ -3318,6 +3351,7 @@
     },
     {
      "name": "Crystals",
+     "key": "crystals",
      "slots": {
       "weapon": [
        "Ghrazi rapier / Inquisitor's mace",
@@ -3330,6 +3364,7 @@
     },
     {
      "name": "Melee Vanguard",
+     "key": "melee-vanguard",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
@@ -3341,6 +3376,7 @@
     },
     {
      "name": "Range Vanguard",
+     "key": "range-vanguard",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -3353,6 +3389,7 @@
     },
     {
      "name": "Mage Vanguard",
+     "key": "mage-vanguard",
      "slots": {
       "weapon": [
        "Toxic blowpipe",
@@ -3364,6 +3401,7 @@
     },
     {
      "name": "Guardians",
+     "key": "guardians",
      "slots": {
       "weapon": [
        "Crystal pickaxe / Infernal pickaxe / Dragon pickaxe",
@@ -3373,28 +3411,31 @@
     },
     {
      "name": "Baby Muttadile",
+     "key": "baby-muttadile",
      "slots": {
       "weapon": [
-       "Toxic blowpipe / Dragon dart",
+       "Toxic blowpipe (with Dragon dart)",
        "Tumeken's shadow",
-       "Toxic blowpipe / Amethyst dart",
+       "Toxic blowpipe (with Amethyst dart)",
        "Sanguinesti staff / Trident of the Swamp"
       ]
      }
     },
     {
      "name": "Big Muttadile",
+     "key": "big-muttadile",
      "slots": {
       "weapon": [
        "Twisted bow",
-       "Toxic blowpipe / Dragon dart / Amethyst dart",
-       "Dragon hunter crossbow / Ruby dragon bolts (e)",
+       "Toxic blowpipe (with Dragon dart or Amethyst dart)",
+       "Dragon hunter crossbow (with Ruby dragon bolts (e))",
        "Bow of Faerdhinen"
       ]
      }
     },
     {
      "name": "Great Olm Left Claw (Melee / 50 Defence)",
+     "key": "great-olm-left-claw-melee-50-defence",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -3407,6 +3448,7 @@
     },
     {
      "name": "Great Olm Right Claw (Magic)",
+     "key": "great-olm-right-claw-magic",
      "slots": {
       "weapon": [
        "Tumeken's shadow / Eye of Ayak",
@@ -3419,6 +3461,7 @@
     },
     {
      "name": "Great Olm Head (Ranged)",
+     "key": "great-olm-head-ranged",
      "slots": {
       "weapon": [
        "Twisted bow",
@@ -3567,6 +3610,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Torva full helm / Oathplate helm",
@@ -3634,6 +3678,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Masori mask (f) / Masori mask",
@@ -3702,6 +3747,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -3760,6 +3806,7 @@
     },
     {
      "name": "Tekton",
+     "key": "tekton",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -3773,6 +3820,7 @@
     },
     {
      "name": "Vespula",
+     "key": "vespula",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
@@ -3786,6 +3834,7 @@
     },
     {
      "name": "Crystals",
+     "key": "crystals",
      "slots": {
       "weapon": [
        "Ghrazi rapier / Inquisitor's mace",
@@ -3798,6 +3847,7 @@
     },
     {
      "name": "Melee Vanguard",
+     "key": "melee-vanguard",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
@@ -3809,6 +3859,7 @@
     },
     {
      "name": "Range Vanguard",
+     "key": "range-vanguard",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -3821,6 +3872,7 @@
     },
     {
      "name": "Mage Vanguard",
+     "key": "mage-vanguard",
      "slots": {
       "weapon": [
        "Toxic blowpipe",
@@ -3832,6 +3884,7 @@
     },
     {
      "name": "Guardians",
+     "key": "guardians",
      "slots": {
       "weapon": [
        "Crystal pickaxe / Infernal pickaxe / Dragon pickaxe",
@@ -3841,28 +3894,31 @@
     },
     {
      "name": "Baby Muttadile",
+     "key": "baby-muttadile",
      "slots": {
       "weapon": [
-       "Toxic blowpipe / Dragon dart",
+       "Toxic blowpipe (with Dragon dart)",
        "Tumeken's shadow",
-       "Toxic blowpipe / Amethyst dart",
+       "Toxic blowpipe (with Amethyst dart)",
        "Sanguinesti staff / Trident of the Swamp"
       ]
      }
     },
     {
      "name": "Big Muttadile",
+     "key": "big-muttadile",
      "slots": {
       "weapon": [
        "Twisted bow",
-       "Toxic blowpipe / Dragon dart / Amethyst dart",
-       "Dragon hunter crossbow / Ruby dragon bolts (e)",
+       "Toxic blowpipe (with Dragon dart or Amethyst dart)",
+       "Dragon hunter crossbow (with Ruby dragon bolts (e))",
        "Bow of Faerdhinen"
       ]
      }
     },
     {
      "name": "Great Olm Left Claw (Melee / 50 Defence)",
+     "key": "great-olm-left-claw-melee-50-defence",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -3875,6 +3931,7 @@
     },
     {
      "name": "Great Olm Right Claw (Magic)",
+     "key": "great-olm-right-claw-magic",
      "slots": {
       "weapon": [
        "Tumeken's shadow / Eye of Ayak",
@@ -3887,6 +3944,7 @@
     },
     {
      "name": "Great Olm Head (Ranged)",
+     "key": "great-olm-head-ranged",
      "slots": {
       "weapon": [
        "Twisted bow",
@@ -3963,6 +4021,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -3974,7 +4033,7 @@
       "cape": [
        "Dizana's quiver",
        "Ava's assembler",
-       "Ava's accumulator / Ardougne cloak 4 / Webweaver / Craw's bow",
+       "Ava's accumulator / Ardougne cloak 4 (if using Webweaver/Craw's bow)",
        "Ranging cape(t)",
        "Vestment cloak"
       ],
@@ -4034,6 +4093,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -4163,6 +4223,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -4200,7 +4261,7 @@
        "Black d'hide body"
       ],
       "legs": [
-       "Black d'hide chaps / Masori chaps",
+       "Black d'hide chaps / Masori chaps (if comfortable with the risk)",
        "Crystal legs"
       ],
       "hands": [
@@ -4300,6 +4361,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Ancestral hat / Slayer helmet (i)",
@@ -4353,6 +4415,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Masori mask (f) / Slayer helmet (i)",
@@ -4489,6 +4552,7 @@
    "setups": [
     {
      "name": "Stat draining",
+     "key": "stat-draining",
      "slots": {
       "head": [
        "Torva full helm",
@@ -4549,6 +4613,7 @@
     },
     {
      "name": "Quick pool",
+     "key": "quick-pool",
      "slots": {
       "head": [
        "Torva full helm + Inquisitor's great helm",
@@ -4605,6 +4670,7 @@
     },
     {
      "name": "Dolo",
+     "key": "dolo",
      "slots": {
       "head": [
        "Torva full helm",
@@ -4668,6 +4734,7 @@
     },
     {
      "name": "Fewer stat drains",
+     "key": "fewer-stat-drains",
      "slots": {
       "head": [
        "Torva full helm",
@@ -4728,6 +4795,7 @@
     },
     {
      "name": "Team melee",
+     "key": "team-melee",
      "slots": {
       "head": [
        "Torva full helm",
@@ -4800,6 +4868,7 @@
     },
     {
      "name": "Melee masses",
+     "key": "melee-masses",
      "slots": {
       "head": [
        "Torva full helm",
@@ -4930,6 +4999,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -4998,7 +5068,7 @@
        "Moonclan boots"
       ],
       "ring": [
-       "Ring of shadows / (uncharged)",
+       "Ring of shadows / Ring of shadows (uncharged)",
        "Explorer's ring",
        "Beacon ring / Lunar ring",
        "Ring of wealth (i)"
@@ -5085,6 +5155,7 @@
    "setups": [
     {
      "name": "Tribrid (All Kings)",
+     "key": "tribrid-all-kings",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -5108,7 +5179,7 @@
       "ammo": [
        "Seeking dragon arrow / Moonlight antler bolts",
        "Amethyst arrow / Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Scythe of Vitur + Eye of Ayak + Twisted bow",
@@ -5165,6 +5236,7 @@
     },
     {
      "name": "Magic (Rex only)",
+     "key": "magic-rex-only",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -5189,7 +5261,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Eye of Ayak / Sanguinesti staff",
@@ -5245,6 +5317,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -5266,7 +5339,7 @@
       ],
       "ammo": [
        "Seeking dragon arrow / Amethyst arrow",
-       "God blessing / Rada's blessing 3 / 2",
+       "God blessing / Rada's blessing 3 / Rada's blessing 2",
        "Moonlight antler bolts",
        "Diamond bolts (e)",
        "Runite bolts"
@@ -5405,6 +5478,7 @@
    "setups": [
     {
      "name": "Tribrid (All Kings)",
+     "key": "tribrid-all-kings",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -5428,7 +5502,7 @@
       "ammo": [
        "Seeking dragon arrow / Moonlight antler bolts",
        "Amethyst arrow / Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Scythe of Vitur + Eye of Ayak + Twisted bow",
@@ -5485,6 +5559,7 @@
     },
     {
      "name": "Magic (Rex only)",
+     "key": "magic-rex-only",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -5509,7 +5584,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Eye of Ayak / Sanguinesti staff",
@@ -5565,6 +5640,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -5586,7 +5662,7 @@
       ],
       "ammo": [
        "Seeking dragon arrow / Amethyst arrow",
-       "God blessing / Rada's blessing 3 / 2",
+       "God blessing / Rada's blessing 3 / Rada's blessing 2",
        "Moonlight antler bolts",
        "Diamond bolts (e)",
        "Runite bolts"
@@ -5725,6 +5801,7 @@
    "setups": [
     {
      "name": "Tribrid (All Kings)",
+     "key": "tribrid-all-kings",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -5748,7 +5825,7 @@
       "ammo": [
        "Seeking dragon arrow / Moonlight antler bolts",
        "Amethyst arrow / Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Scythe of Vitur + Eye of Ayak + Twisted bow",
@@ -5805,6 +5882,7 @@
     },
     {
      "name": "Magic (Rex only)",
+     "key": "magic-rex-only",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -5829,7 +5907,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Eye of Ayak / Sanguinesti staff",
@@ -5885,6 +5963,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -5906,7 +5985,7 @@
       ],
       "ammo": [
        "Seeking dragon arrow / Amethyst arrow",
-       "God blessing / Rada's blessing 3 / 2",
+       "God blessing / Rada's blessing 3 / Rada's blessing 2",
        "Moonlight antler bolts",
        "Diamond bolts (e)",
        "Runite bolts"
@@ -6036,6 +6115,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -6456,6 +6536,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Masori mask (f) / Void ranger helm",
@@ -6511,6 +6592,7 @@
     },
     {
      "name": "clearing Demonic larvae",
+     "key": "clearing-demonic-larvae",
      "slots": {
       "weapon": [
        "Darklight",
@@ -6531,6 +6613,7 @@
     },
     {
      "name": "Melee punish",
+     "key": "melee-punish",
      "slots": {
       "special": [
        "Crystal halberd",
@@ -6645,6 +6728,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Oathplate helm / Serpentine helm",
@@ -6801,6 +6885,7 @@
    "setups": [
     {
      "name": "Melee (Solo)",
+     "key": "melee-solo",
      "slots": {
       "head": [
        "Torva full helm",
@@ -6883,6 +6968,7 @@
     },
     {
      "name": "Magic (Solo)",
+     "key": "magic-solo",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -6944,6 +7030,7 @@
     },
     {
      "name": "Ranged (Solo)",
+     "key": "ranged-solo",
      "slots": {
       "head": [
        "Slayer helmet (i) / Crystal helm",
@@ -7015,6 +7102,7 @@
     },
     {
      "name": "Advanced Tank",
+     "key": "advanced-tank",
      "slots": {
       "head": [
        "Justiciar faceguard",
@@ -7097,6 +7185,7 @@
     },
     {
      "name": "Ranged Tank",
+     "key": "ranged-tank",
      "slots": {
       "head": [
        "Justiciar faceguard",
@@ -7176,6 +7265,7 @@
     },
     {
      "name": "Melee Attacker",
+     "key": "melee-attacker",
      "slots": {
       "head": [
        "Slayer helmet (i) / Torva full helm",
@@ -7263,6 +7353,7 @@
     },
     {
      "name": "Ranged Attacker",
+     "key": "ranged-attacker",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -7343,6 +7434,7 @@
     },
     {
      "name": "Magic (Group)",
+     "key": "magic-group",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -7479,6 +7571,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i) / Masori mask (f)",
@@ -7556,6 +7649,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i) / Ancestral hat",
@@ -7579,7 +7673,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Tumeken's shadow",
@@ -7632,6 +7726,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Torva full helm",
@@ -7656,7 +7751,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Osmumten's fang",
@@ -7713,6 +7808,7 @@
     },
     {
      "name": "Dharok's",
+     "key": "dharok-s",
      "slots": {
       "head": [
        "Dharok's helm"
@@ -7721,7 +7817,7 @@
        "Infernal cape",
        "Fire cape",
        "Mythical cape",
-       "Soul cape / Ardougne cloak 4 / 3",
+       "Soul cape / Ardougne cloak 4 / Ardougne cloak 3",
        "Skillcape (t) / Ardougne cloak 2 / Vestment cloak"
       ],
       "neck": [
@@ -7775,6 +7871,7 @@
     },
     {
      "name": "Melee & Prayer Budget",
+     "key": "melee-prayer-budget",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -7986,6 +8083,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i)"
@@ -8059,6 +8157,7 @@
     },
     {
      "name": "Ranged switches",
+     "key": "ranged-switches",
      "slots": {
       "head": [
        "Slayer helmet (i)"
@@ -8209,6 +8308,7 @@
    "setups": [
     {
      "name": "Entry level",
+     "key": "entry-level",
      "slots": {
       "head": [
        "Helm of Neitiznot",
@@ -8269,6 +8369,7 @@
     },
     {
      "name": "Best-in-slot",
+     "key": "best-in-slot",
      "slots": {
       "head": [
        "Torva full helm / Oathplate helm",
@@ -8329,6 +8430,7 @@
     },
     {
      "name": "Mage",
+     "key": "mage",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -8353,7 +8455,7 @@
        "Harmonised Nightmare staff / Twinflame staff / Smoke battlestaff",
        "Staff of the Dead / Nightmare staff / Kodai wand / Toxic Staff of the Dead",
        "Purging staff / Dragon hunter wand",
-       "Ancient sceptre / Tome of Fire / Ahrim's staff / Blue Moon spear",
+       "Ancient sceptre (with Tome of Fire) / Ahrim's staff / Blue Moon spear",
        "Ancient staff / Master wand / Slayer's staff / Mystic fire staff"
       ],
       "body": [
@@ -8494,9 +8596,10 @@
    "setups": [
     {
      "name": "High level melee",
+     "key": "high-level-melee",
      "slots": {
       "head": [
-       "Slayer helmet (i) / kalphite task",
+       "Slayer helmet (i) (on kalphite task only)",
        "Inquisitor's great helm / Torva full helm",
        "Neitiznot faceguard / Serpentine helm",
        "Blood Moon helm / Helm of Neitiznot / Zombie helmet"
@@ -8560,9 +8663,10 @@
     },
     {
      "name": "High level ranged",
+     "key": "high-level-ranged",
      "slots": {
       "head": [
-       "Slayer helmet (i) / kalphite task",
+       "Slayer helmet (i) (on kalphite task only)",
        "Masori mask (f) / Masori mask",
        "Crystal helm"
       ],
@@ -8579,7 +8683,7 @@
       ],
       "ammo": [
        "Diamond ascension bolts (e)",
-       "Rada's blessing 4 / God blessing / Toxic blowpipe / Bow of Faerdhinen",
+       "Rada's blessing 4 / God blessing (Toxic blowpipe or Bow of Faerdhinen)",
        "Dragon arrow",
        "Amethyst arrow",
        "Diamond dragon bolts (e) / Diamond bolts (e)"
@@ -8619,9 +8723,10 @@
     },
     {
      "name": "Max Mage (0 switches)",
+     "key": "max-mage-0-switches",
      "slots": {
       "head": [
-       "Slayer helmet (i) / kalphite task",
+       "Slayer helmet (i) (on kalphite task only)",
        "Ancestral hat",
        "Virtus mask"
       ],
@@ -8677,9 +8782,10 @@
     },
     {
      "name": "Flinching (Second phase)",
+     "key": "flinching-second-phase",
      "slots": {
       "head": [
-       "Slayer helmet (i) / kalphite task",
+       "Slayer helmet (i) (on kalphite task only)",
        "Verac's helm",
        "Blood Moon helm / Helm of Neitiznot / Zombie helmet"
       ],
@@ -8736,9 +8842,10 @@
     },
     {
      "name": "Flinching (Second phase) #2",
+     "key": "flinching-second-phase-2",
      "slots": {
       "head": [
-       "Slayer helmet (i) / kalphite task",
+       "Slayer helmet (i) (on kalphite task only)",
        "Blue Moon helm / Ahrim's hood",
        "Mystic hat"
       ],
@@ -8855,6 +8962,7 @@
    "setups": [
     {
      "name": "4-item melee",
+     "key": "4-item-melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Helm of Neitiznot",
@@ -8875,7 +8983,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "Rada's blessing 3 / 2 / God blessing"
+       "Rada's blessing 3 / Rada's blessing 2 / God blessing"
       ],
       "weapon": [
        "Dragon hunter lance / Osmumten's fang",
@@ -8926,6 +9034,7 @@
     },
     {
      "name": "Melee BIS smuggle",
+     "key": "melee-bis-smuggle",
      "slots": {
       "head": [
        "Slayer helmet (i) / Torva full helm",
@@ -8949,7 +9058,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "Rada's blessing 3 / 2 / God blessing"
+       "Rada's blessing 3 / Rada's blessing 2 / God blessing"
       ],
       "weapon": [
        "Dragon hunter lance",
@@ -9004,6 +9113,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Blessed coif / Slayer helmet (i)",
@@ -9059,9 +9169,10 @@
     },
     {
      "name": "Crossbow",
+     "key": "crossbow",
      "slots": {
       "head": [
-       "Blessed coif / Slayer helmet (i) / task",
+       "Blessed coif / Slayer helmet (i) (if on task)",
        "Karil's coif",
        "Archer helm"
       ],
@@ -9123,9 +9234,10 @@
     },
     {
      "name": "Ranged BIS smuggle",
+     "key": "ranged-bis-smuggle",
      "slots": {
       "head": [
-       "Masori mask (f) / Slayer helmet (i) / task",
+       "Masori mask (f) / Slayer helmet (i) (if on task)",
        "Blessed coif",
        "Karil's coif"
       ],
@@ -9144,7 +9256,7 @@
        "Amulet of power"
       ],
       "ammo": [
-       "Seeking dragon arrow / twisted bow / Diamond dragon bolts (e)",
+       "Seeking dragon arrow (if using twisted bow) / Diamond dragon bolts (e)",
        "Diamond bolts (e)",
        "Runite bolts"
       ],
@@ -9254,6 +9366,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -9274,7 +9387,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Eye of Ayak / Tumeken's shadow",
@@ -9322,7 +9435,7 @@
        "Ring of suffering (i)",
        "Seers ring (i) / Lightbearer",
        "Brimstone ring",
-       "Ring of shadows / (uncharged)"
+       "Ring of shadows / Ring of shadows (uncharged)"
       ],
       "special": [
        "Zorya's tome / Volatile Nightmare staff",
@@ -9334,6 +9447,7 @@
     },
     {
      "name": "Magic #2",
+     "key": "magic-2",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -9354,7 +9468,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Eye of Ayak",
@@ -9394,7 +9508,7 @@
        "Ring of suffering (i)",
        "Seers ring (i) / Lightbearer",
        "Brimstone ring",
-       "Ring of shadows / (uncharged)"
+       "Ring of shadows / Ring of shadows (uncharged)"
       ],
       "special": [
        "Volatile Nightmare staff",
@@ -9492,6 +9606,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -9506,7 +9621,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "Honourable blessing / Rada's blessing 3 / 2"
+       "Honourable blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "body": [
        "Ancestral robe top",
@@ -9539,6 +9654,7 @@
     },
     {
      "name": "Chinchompas",
+     "key": "chinchompas",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -9605,6 +9721,7 @@
     },
     {
      "name": "Ranged Tank",
+     "key": "ranged-tank",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -9682,6 +9799,7 @@
     },
     {
      "name": "Tbow / Bowfa",
+     "key": "tbow-bowfa",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -9745,6 +9863,7 @@
     },
     {
      "name": "Melee (soulflame horn)",
+     "key": "melee-soulflame-horn",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -9879,6 +9998,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -9953,6 +10073,7 @@
     },
     {
      "name": "Solo Melee",
+     "key": "solo-melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Torva full helm",
@@ -10031,6 +10152,7 @@
     },
     {
      "name": "Melee Tank",
+     "key": "melee-tank",
      "slots": {
       "head": [
        "Slayer helmet (i) / Torva full helm",
@@ -10110,6 +10232,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Torva full helm",
@@ -10190,6 +10313,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -10434,6 +10558,7 @@
    "setups": [
     {
      "name": "Moons of Peril armour",
+     "key": "moons-of-peril-armour",
      "slots": {
       "head": [
        "Torva full helm / Oathplate helm",
@@ -10506,6 +10631,7 @@
     },
     {
      "name": "Eclipse Moon",
+     "key": "eclipse-moon",
      "slots": {
       "weapon": [
        "Soulreaper axe / Obligator",
@@ -10524,6 +10650,7 @@
     },
     {
      "name": "Eclipse Clone phase",
+     "key": "eclipse-clone-phase",
      "slots": {
       "weapon": [
        "Dharok's greataxe",
@@ -10536,6 +10663,7 @@
     },
     {
      "name": "Blue Moon",
+     "key": "blue-moon",
      "slots": {
       "weapon": [
        "Scythe of Vitur / Obligator",
@@ -10554,6 +10682,7 @@
     },
     {
      "name": "Blood Moon",
+     "key": "blood-moon",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -10635,6 +10764,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Inquisitor's great helm",
@@ -10708,6 +10838,7 @@
     },
     {
      "name": "Melee (Low level)",
+     "key": "melee-low-level",
      "slots": {
       "head": [
        "Blood Moon helm",
@@ -10770,6 +10901,7 @@
     },
     {
      "name": "Melee (1 Defence Pure)",
+     "key": "melee-1-defence-pure",
      "slots": {
       "head": [
        "Mitre",
@@ -10961,6 +11093,7 @@
    "setups": [
     {
      "name": "Ur-maggot larvae",
+     "key": "ur-maggot-larvae",
      "slots": {
       "2h": [
        "Webweaver bow / Craw's bow / Venator bow",
@@ -10970,6 +11103,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i) / Ancestral hat",
@@ -11032,6 +11166,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i) / Masori mask (f) / Masori mask",
@@ -11099,6 +11234,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Inquisitor's great helm",
@@ -11170,6 +11306,7 @@
     },
     {
      "name": "Melee (Punish)",
+     "key": "melee-punish",
      "slots": {
       "weapon": [
        "Obligator / Dharok's greataxe",
@@ -11252,11 +11389,12 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Ancestral hat",
        "Virtus mask",
-       "Void mage helm / Void Knight equipment",
+       "Void mage helm (if using Void Knight equipment)",
        "Ahrim's hood",
        "Infinity hat"
       ],
@@ -11288,7 +11426,7 @@
       "body": [
        "Ancestral robe top",
        "Virtus robe top",
-       "Elite void top / Void knight top / Void Knight equipment",
+       "Elite void top / Void knight top (if using Void Knight equipment)",
        "Ahrim's robetop",
        "Infinity top"
       ],
@@ -11302,7 +11440,7 @@
       "legs": [
        "Ancestral robe bottom",
        "Virtus robe bottom",
-       "Elite void robe / Void knight robe / Void Knight equipment",
+       "Elite void robe / Void knight robe (if using Void Knight equipment)",
        "Ahrim's robeskirt",
        "Infinity bottoms",
        "Mystic robe bottom"
@@ -11310,7 +11448,7 @@
       "hands": [
        "Confliction gauntlets",
        "Tormented bracelet",
-       "Void knight gloves / Void Knight equipment",
+       "Void knight gloves (if using Void Knight equipment)",
        "Barrows gloves",
        "Dragon gloves"
       ],
@@ -11338,11 +11476,12 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Masori mask (f)",
        "Armadyl helmet / Crystal helm",
-       "Void ranger helm / Void Knight equipment",
+       "Void ranger helm (if using Void Knight equipment)",
        "Blessed coif",
        "Archer helm"
       ],
@@ -11365,15 +11504,15 @@
        "Diamond dragon bolts (e) / Diamond bolts (e)"
       ],
       "weapon": [
-       "Twisted bow / rune / arrow",
-       "Toxic blowpipe / rune / dart",
+       "Twisted bow (with rune or better arrows)",
+       "Toxic blowpipe (with rune or better darts)",
        "Bow of Faerdhinen",
        "Zaryte crossbow / Armadyl crossbow / Dragon crossbow / Rune crossbow"
       ],
       "body": [
        "Masori body (f)",
        "Armadyl chestplate / Crystal body",
-       "Elite void top / Void knight top / Void Knight equipment",
+       "Elite void top / Void knight top (if using Void Knight equipment)",
        "Karil's leathertop",
        "Blessed body"
       ],
@@ -11387,14 +11526,14 @@
       "legs": [
        "Masori chaps (f)",
        "Armadyl chainskirt / Crystal legs",
-       "Elite void robe / Void knight robe / Void Knight equipment",
+       "Elite void robe / Void knight robe (if using Void Knight equipment)",
        "Karil's leatherskirt",
        "Blessed chaps"
       ],
       "hands": [
        "Zaryte vambraces",
        "Barrows gloves",
-       "Void knight gloves / Void Knight equipment",
+       "Void knight gloves (if using Void Knight equipment)",
        "Ranger gloves",
        "Blessed vambraces"
       ],
@@ -11421,6 +11560,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Helm of Neitiznot"
@@ -11559,6 +11699,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Masori mask (f)",
@@ -11628,6 +11769,7 @@
     },
     {
      "name": "Hybrid",
+     "key": "hybrid",
      "slots": {
       "head": [
        "Torva full helm",
@@ -11757,6 +11899,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Inquisitor's great helm",
@@ -11836,6 +11979,7 @@
     },
     {
      "name": "Mage",
+     "key": "mage",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -11957,6 +12101,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Inquisitor's great helm",
@@ -12022,6 +12167,7 @@
     },
     {
      "name": "Husks",
+     "key": "husks",
      "slots": {
       "weapon": [
        "Hallowfell / Dinh's bulwark",
@@ -12032,6 +12178,7 @@
     },
     {
      "name": "Parasites",
+     "key": "parasites",
      "slots": {
       "weapon": [
        "Hallowfell / Inquisitor's mace",
@@ -12042,6 +12189,7 @@
     },
     {
      "name": "Mage",
+     "key": "mage",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -12372,6 +12520,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i) / Ancestral hat",
@@ -12432,6 +12581,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i) / Masori mask (f)",
@@ -12454,7 +12604,7 @@
        "Amethyst arrow / Diamond dragon bolts (e) / Sapphire bolts (e)",
        "Rune arrow / Ruby bolts (e)",
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Twisted bow",
@@ -12509,6 +12659,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Oathplate helm",
@@ -12526,7 +12677,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Scythe of Vitur",
@@ -12637,6 +12788,7 @@
    "setups": [
     {
      "name": "Melee (Low level)",
+     "key": "melee-low-level",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -12708,6 +12860,7 @@
     },
     {
      "name": "Melee (High level)",
+     "key": "melee-high-level",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -12775,6 +12928,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -12889,6 +13043,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -12957,7 +13112,7 @@
        "Fremennik sea boots 4"
       ],
       "ring": [
-       "Ring of shadows / (uncharged)",
+       "Ring of shadows / Ring of shadows (uncharged)",
        "Explorer's ring 4",
        "Beacon ring / Lunar ring",
        "Ring of recoil",
@@ -13060,6 +13215,7 @@
    "setups": [
     {
      "name": "Melee (mid level)",
+     "key": "melee-mid-level",
      "slots": {
       "head": [
        "Void melee helm",
@@ -13129,6 +13285,7 @@
     },
     {
      "name": "Ranged (mid level)",
+     "key": "ranged-mid-level",
      "slots": {
       "head": [
        "Void ranger helm",
@@ -13147,8 +13304,8 @@
        "Amulet of sight"
       ],
       "ammo": [
-       "Amethyst arrow / Bone shortbow / Magic shortbow",
-       "Moonlight antler bolts / Hunters' sunlight crossbow",
+       "Amethyst arrow (using Bone shortbow/Magic shortbow)",
+       "Moonlight antler bolts (using Hunters' sunlight crossbow)",
        "Rune arrow",
        "Adamant arrow"
       ],
@@ -13203,6 +13360,7 @@
     },
     {
      "name": "Magic (mid level)",
+     "key": "magic-mid-level",
      "slots": {
       "head": [
        "Bloodbark helm",
@@ -13265,6 +13423,7 @@
     },
     {
      "name": "Melee (high level)",
+     "key": "melee-high-level",
      "slots": {
       "head": [
        "Torva full helm",
@@ -13342,6 +13501,7 @@
     },
     {
      "name": "Ranged (high level)",
+     "key": "ranged-high-level",
      "slots": {
       "head": [
        "Masori mask (f)",
@@ -13362,9 +13522,9 @@
        "Bonecrusher necklace"
       ],
       "ammo": [
-       "Diamond ascension bolts (e) / Ascension crossbows",
-       "Seeking amethyst arrow / Bone shortbow",
-       "Seeking dragon arrow / Twisted bow",
+       "Diamond ascension bolts (e) (using Ascension crossbows)",
+       "Seeking amethyst arrow (using Bone shortbow)",
+       "Seeking dragon arrow (using Twisted bow)",
        "Ruby dragon bolts (e)"
       ],
       "weapon": [
@@ -13419,6 +13579,7 @@
     },
     {
      "name": "Magic (high level)",
+     "key": "magic-high-level",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -13561,6 +13722,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Black mask",
@@ -13638,6 +13800,7 @@
     },
     {
      "name": "Melee #2",
+     "key": "melee-2",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -13657,7 +13820,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Scythe of Vitur",
@@ -13774,6 +13937,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Oathplate helm",
@@ -13855,13 +14019,14 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i) / Masori mask (f)",
        "Armadyl helmet",
-       "Crystal helm / Bow of Faerdhinen",
+       "Crystal helm (with Bow of Faerdhinen)",
        "Blessed coif",
-       "Void ranger helm / void"
+       "Void ranger helm (if using void)"
       ],
       "cape": [
        "Dizana's quiver",
@@ -13890,13 +14055,13 @@
       ],
       "body": [
        "Masori body (f)",
-       "Armadyl chestplate / Crystal body / Bow of Faerdhinen",
+       "Armadyl chestplate / Crystal body (with Bow of Faerdhinen)",
        "Blessed body / Black d'hide body",
        "Elite void top / Void knight top"
       ],
       "legs": [
        "Masori chaps (f)",
-       "Armadyl chainskirt / Crystal legs / Bow of Faerdhinen",
+       "Armadyl chainskirt / Crystal legs (with Bow of Faerdhinen)",
        "Blessed chaps / Black d'hide chaps",
        "Elite void robe / Void knight robe"
       ],
@@ -13994,6 +14159,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Torva full helm / Masori mask (f)",
@@ -14055,6 +14221,7 @@
     },
     {
      "name": "Mage",
+     "key": "mage",
      "slots": {
       "head": [
        "Torva full helm / Ancestral hat",
@@ -14115,6 +14282,7 @@
     },
     {
      "name": "Budget",
+     "key": "budget",
      "slots": {
       "head": [
        "Serpentine helm + Crystal helm",
@@ -14128,7 +14296,7 @@
        "Amulet of blood fury + Necklace of anguish"
       ],
       "ammo": [
-       "Dragon arrow / venator bow / Rada's blessing 4 / toxic blowpipe"
+       "Dragon arrow (if using a venator bow) / Rada's blessing 4 (if using a toxic blowpipe)"
       ],
       "weapon": [
        "Osmumten's fang / Noxious halberd + Bow of Faerdhinen + Sanguinesti staff / Trident of the Swamp + Venator bow / Toxic blowpipe"
@@ -14161,6 +14329,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Torva full helm / Oathplate helm",
@@ -14221,6 +14390,7 @@
     },
     {
      "name": "GM time",
+     "key": "gm-time",
      "slots": {
       "head": [
        "Torva full helm",
@@ -14271,6 +14441,7 @@
     },
     {
      "name": "High efficiency",
+     "key": "high-efficiency",
      "slots": {
       "head": [
        "Torva full helm + Masori mask (f)",
@@ -14381,6 +14552,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -14458,6 +14630,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -14552,6 +14725,7 @@
    "setups": [
     {
      "name": "Standard",
+     "key": "standard",
      "slots": {
       "head": [
        "Spirit angler headband",
@@ -14585,6 +14759,7 @@
     },
     {
      "name": "Solo Cooking + Firefighting (Max Permits)",
+     "key": "solo-cooking-firefighting-max-permits",
      "slots": {
       "head": [
        "Spirit angler headband",
@@ -14619,6 +14794,7 @@
     },
     {
      "name": "Solo Cooking",
+     "key": "solo-cooking",
      "slots": {
       "head": [
        "Spirit angler headband",
@@ -14647,6 +14823,7 @@
     },
     {
      "name": "Solo Cooking (5 Rounds)",
+     "key": "solo-cooking-5-rounds",
      "slots": {
       "head": [
        "Spirit angler headband"
@@ -14671,6 +14848,7 @@
     },
     {
      "name": "Solo No Cooking",
+     "key": "solo-no-cooking",
      "slots": {
       "head": [
        "Spirit angler headband",
@@ -15038,6 +15216,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Inquisitor's great helm / Torva full helm",
@@ -15122,6 +15301,7 @@
     },
     {
      "name": "Tail",
+     "key": "tail",
      "slots": {
       "weapon": [
        "Dual macuahuitl",
@@ -15237,6 +15417,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i) / Masori mask (f) / Masori mask",
@@ -15316,6 +15497,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Ancestral hat / Slayer helmet (i)",
@@ -15330,7 +15512,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Tumeken's shadow"
@@ -15468,18 +15650,20 @@
    "setups": [
     {
      "name": "Magic weapon",
+     "key": "magic-weapon",
      "slots": {
       "weapon": [
        "Twinflame staff",
        "Purging staff",
        "Blue Moon spear",
        "Ancient sceptre / Master wand",
-       "Ancient staff + Mystic steam staff"
+       "Ancient staff / Mystic steam staff"
       ]
      }
     },
     {
      "name": "Melee (Low Level)",
+     "key": "melee-low-level",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -15532,6 +15716,7 @@
     },
     {
      "name": "Ranged (Low Level)",
+     "key": "ranged-low-level",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -15593,6 +15778,7 @@
     },
     {
      "name": "Minimal gear switching",
+     "key": "minimal-gear-switching",
      "slots": {
       "head": [
        "Void melee helm + Void ranger helm + Void mage helm",
@@ -15632,6 +15818,7 @@
     },
     {
      "name": "Melee (High Level)",
+     "key": "melee-high-level",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -15700,6 +15887,7 @@
     },
     {
      "name": "Ranged (High Level)",
+     "key": "ranged-high-level",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -15870,6 +16058,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i) / Ancestral hat",
@@ -15886,7 +16075,7 @@
       ],
       "ammo": [
        "Rada's blessing 4 / arrow",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Tumeken's shadow",
@@ -15942,6 +16131,7 @@
     },
     {
      "name": "Lost Souls",
+     "key": "lost-souls",
      "slots": {
       "weapon": [
        "Venator bow",
@@ -16099,6 +16289,7 @@
    "setups": [
     {
      "name": "Entry mode",
+     "key": "entry-mode",
      "slots": {
       "head": [
        "Void melee helm"
@@ -16140,6 +16331,7 @@
     },
     {
      "name": "Learner",
+     "key": "learner",
      "slots": {
       "head": [
        "Void melee helm"
@@ -16197,6 +16389,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Torva full helm / Oathplate helm",
@@ -16268,6 +16461,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Void mage helm"
@@ -16318,6 +16512,7 @@
     },
     {
      "name": "Range",
+     "key": "range",
      "slots": {
       "head": [
        "Void ranger helm"
@@ -16365,6 +16560,7 @@
     },
     {
      "name": "Maiden (0 defence)",
+     "key": "maiden-0-defence",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16377,6 +16573,7 @@
     },
     {
      "name": "Bloat",
+     "key": "bloat",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16388,6 +16585,7 @@
     },
     {
      "name": "Melee Nylocas Vasilias",
+     "key": "melee-nylocas-vasilias",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16400,6 +16598,7 @@
     },
     {
      "name": "Range Nylocas Vasilias",
+     "key": "range-nylocas-vasilias",
      "slots": {
       "weapon": [
        "Twisted bow",
@@ -16410,6 +16609,7 @@
     },
     {
      "name": "Mage Nylocas Vasilias",
+     "key": "mage-nylocas-vasilias",
      "slots": {
       "weapon": [
        "Sanguinesti staff / Eye of Ayak",
@@ -16419,6 +16619,7 @@
     },
     {
      "name": "Sotetseg (100 defence)",
+     "key": "sotetseg-100-defence",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16431,6 +16632,7 @@
     },
     {
      "name": "Xarpus (0 defence)",
+     "key": "xarpus-0-defence",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16443,6 +16645,7 @@
     },
     {
      "name": "Verzik P1",
+     "key": "verzik-p1",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16453,6 +16656,7 @@
     },
     {
      "name": "Verzik",
+     "key": "verzik",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16607,6 +16811,7 @@
    "setups": [
     {
      "name": "Entry mode",
+     "key": "entry-mode",
      "slots": {
       "head": [
        "Void melee helm"
@@ -16648,6 +16853,7 @@
     },
     {
      "name": "Learner",
+     "key": "learner",
      "slots": {
       "head": [
        "Void melee helm"
@@ -16705,6 +16911,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Torva full helm / Oathplate helm",
@@ -16776,6 +16983,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Void mage helm"
@@ -16826,6 +17034,7 @@
     },
     {
      "name": "Range",
+     "key": "range",
      "slots": {
       "head": [
        "Void ranger helm"
@@ -16873,6 +17082,7 @@
     },
     {
      "name": "Maiden (0 defence)",
+     "key": "maiden-0-defence",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16885,6 +17095,7 @@
     },
     {
      "name": "Bloat",
+     "key": "bloat",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16896,6 +17107,7 @@
     },
     {
      "name": "Melee Nylocas Vasilias",
+     "key": "melee-nylocas-vasilias",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16908,6 +17120,7 @@
     },
     {
      "name": "Range Nylocas Vasilias",
+     "key": "range-nylocas-vasilias",
      "slots": {
       "weapon": [
        "Twisted bow",
@@ -16918,6 +17131,7 @@
     },
     {
      "name": "Mage Nylocas Vasilias",
+     "key": "mage-nylocas-vasilias",
      "slots": {
       "weapon": [
        "Sanguinesti staff / Eye of Ayak",
@@ -16927,6 +17141,7 @@
     },
     {
      "name": "Sotetseg (100 defence)",
+     "key": "sotetseg-100-defence",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16939,6 +17154,7 @@
     },
     {
      "name": "Xarpus (0 defence)",
+     "key": "xarpus-0-defence",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16951,6 +17167,7 @@
     },
     {
      "name": "Verzik P1",
+     "key": "verzik-p1",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -16961,6 +17178,7 @@
     },
     {
      "name": "Verzik",
+     "key": "verzik",
      "slots": {
       "weapon": [
        "Scythe of Vitur",
@@ -17113,6 +17331,7 @@
    "setups": [
     {
      "name": "Melee switch",
+     "key": "melee-switch",
      "slots": {
       "head": [
        "Inquisitor's great helm",
@@ -17174,6 +17393,7 @@
     },
     {
      "name": "Ranged switch",
+     "key": "ranged-switch",
      "slots": {
       "head": [
        "Masori mask (f) / Masori mask",
@@ -17238,6 +17458,7 @@
     },
     {
      "name": "Magic switch",
+     "key": "magic-switch",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -17289,6 +17510,7 @@
     },
     {
      "name": "Archive Guardian (Flying, reduced Defence)",
+     "key": "archive-guardian-flying-reduced-defence",
      "slots": {
       "weapon": [
        "Ascension crossbows / Twisted bow",
@@ -17300,6 +17522,7 @@
     },
     {
      "name": "Archive Guardian (Grounded, reduced Defence)",
+     "key": "archive-guardian-grounded-reduced-defence",
      "slots": {
       "weapon": [
        "Obligator",
@@ -17312,6 +17535,7 @@
     },
     {
      "name": "Ezekiel (Reduced Defence)",
+     "key": "ezekiel-reduced-defence",
      "slots": {
       "weapon": [
        "Obligator",
@@ -17323,6 +17547,7 @@
     },
     {
      "name": "Ezekiel (Enrage special attacks)",
+     "key": "ezekiel-enrage-special-attacks",
      "slots": {
       "special": [
        "Zaryte crossbow",
@@ -17335,6 +17560,7 @@
     },
     {
      "name": "Bork (Stunned, reduced Defence)",
+     "key": "bork-stunned-reduced-defence",
      "slots": {
       "weapon": [
        "Obligator",
@@ -17348,6 +17574,7 @@
     },
     {
      "name": "The Smorks (<100 Defence)",
+     "key": "the-smorks-100-defence",
      "slots": {
       "weapon": [
        "Obligator",
@@ -17360,6 +17587,7 @@
     },
     {
      "name": "Moia (Reduced Defence)",
+     "key": "moia-reduced-defence",
      "slots": {
       "weapon": [
        "Obligator / Scythe of Vitur",
@@ -17371,6 +17599,7 @@
     },
     {
      "name": "Dreadnoth the Jellied (0 Defence)",
+     "key": "dreadnoth-the-jellied-0-defence",
      "slots": {
       "weapon": [
        "Obligator / Scythe of Vitur",
@@ -17383,6 +17612,7 @@
     },
     {
      "name": "Dagon'hai Trio (0 Defence)",
+     "key": "dagon-hai-trio-0-defence",
      "slots": {
       "weapon": [
        "Venator bow",
@@ -17394,6 +17624,7 @@
     },
     {
      "name": "Xarth (Reduced Defence)",
+     "key": "xarth-reduced-defence",
      "slots": {
       "weapon": [
        "Obligator",
@@ -17406,6 +17637,7 @@
     },
     {
      "name": "Ocellus Phase 1 (Reduced Defence)",
+     "key": "ocellus-phase-1-reduced-defence",
      "slots": {
       "weapon": [
        "Obligator",
@@ -17417,6 +17649,7 @@
     },
     {
      "name": "Ocellus Phase 2 (Reduced Defence)",
+     "key": "ocellus-phase-2-reduced-defence",
      "slots": {
       "weapon": [
        "Twisted bow",
@@ -17428,6 +17661,7 @@
     },
     {
      "name": "Ocellus Phase 3/4 (Reduced Defence)",
+     "key": "ocellus-phase-3-4-reduced-defence",
      "slots": {
       "weapon": [
        "Obligator",
@@ -17440,6 +17674,7 @@
     },
     {
      "name": "Ocellus Phase 3/4 (Untethered and Deflect Melee)",
+     "key": "ocellus-phase-3-4-untethered-and-deflect-melee",
      "slots": {
       "weapon": [
        "Twisted bow",
@@ -17521,6 +17756,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -17541,7 +17777,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Tumeken's shadow",
@@ -17590,7 +17826,7 @@
        "Ring of suffering (ri)",
        "Brimstone ring",
        "Seers ring (i)",
-       "Ring of shadows / (uncharged)"
+       "Ring of shadows / Ring of shadows (uncharged)"
       ],
       "special": [
        "Zorya's tome"
@@ -17599,6 +17835,7 @@
     },
     {
      "name": "Magic #2",
+     "key": "magic-2",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -17619,7 +17856,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Tumeken's shadow",
@@ -17668,12 +17905,13 @@
        "Ring of suffering (ri)",
        "Brimstone ring",
        "Seers ring (i)",
-       "Ring of shadows / (uncharged)"
+       "Ring of shadows / Ring of shadows (uncharged)"
       ]
      }
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -17696,7 +17934,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Scythe of Vitur",
@@ -17760,6 +17998,7 @@
     },
     {
      "name": "Melee #2",
+     "key": "melee-2",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -17782,7 +18021,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Scythe of Vitur",
@@ -18097,6 +18336,7 @@
    "setups": [
     {
      "name": "Melee switch",
+     "key": "melee-switch",
      "slots": {
       "head": [
        "Torva full helm",
@@ -18165,6 +18405,7 @@
     },
     {
      "name": "Ranged switch",
+     "key": "ranged-switch",
      "slots": {
       "head": [
        "Masori mask (f) / Masori mask",
@@ -18230,6 +18471,7 @@
     },
     {
      "name": "Magic switch",
+     "key": "magic-switch",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -18290,6 +18532,7 @@
     },
     {
      "name": "Zebak",
+     "key": "zebak",
      "slots": {
       "weapon": [
        "Twisted bow",
@@ -18302,6 +18545,7 @@
     },
     {
      "name": "Kephri",
+     "key": "kephri",
      "slots": {
       "weapon": [
        "Osmumten's fang / Keris partisan of breaching",
@@ -18312,30 +18556,33 @@
     },
     {
      "name": "Akkha",
+     "key": "akkha",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
        "Eye of Ayak",
        "Bow of Faerdhinen / Toxic blowpipe",
-       "Eclipse atlatl / Eclipse moon armour / Osmumten's fang",
+       "Eclipse atlatl (With full Eclipse moon armour) / Osmumten's fang",
        "Crossbow + Sanguinesti staff / Trident of the Swamp"
       ]
      }
     },
     {
      "name": "Akkha's shadow",
+     "key": "akkha-s-shadow",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
        "Toxic blowpipe",
        "Bow of Faerdhinen / Eye of Ayak",
-       "Eclipse atlatl / Eclipse moon armour",
+       "Eclipse atlatl (With full Eclipse moon armour)",
        "Osmumten's fang"
       ]
      }
     },
     {
      "name": "Ba-Ba",
+     "key": "ba-ba",
      "slots": {
       "weapon": [
        "Osmumten's fang",
@@ -18348,17 +18595,19 @@
     },
     {
      "name": "Obelisk",
+     "key": "obelisk",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
        "Bow of Faerdhinen / Toxic blowpipe",
-       "Osmumten's fang / Eclipse atlatl / Eclipse moon armour",
+       "Osmumten's fang / Eclipse atlatl (With full Eclipse moon armour)",
        "Keris partisan of amascut / Zamorakian hasta"
       ]
      }
     },
     {
      "name": "Wardens (Phase 2)",
+     "key": "wardens-phase-2",
      "slots": {
       "weapon": [
        "Tumeken's shadow + Twisted bow",
@@ -18369,6 +18618,7 @@
     },
     {
      "name": "Core (Phase 2)",
+     "key": "core-phase-2",
      "slots": {
       "weapon": [
        "Dragon dagger + Elder maul / Bandos godsword",
@@ -18381,18 +18631,20 @@
     },
     {
      "name": "Wardens (Phase 3/4)",
+     "key": "wardens-phase-3-4",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
        "Twisted bow",
        "Obligator / Eye of Ayak / Bow of Faerdhinen / Zaryte crossbow",
        "Armadyl crossbow / Dragon crossbow",
-       "Rune crossbow / Eclipse atlatl / Eclipse moon armour"
+       "Rune crossbow / Eclipse atlatl (With full Eclipse moon armour)"
       ]
      }
     },
     {
      "name": "Wardens (Phase 3/4 specials)",
+     "key": "wardens-phase-3-4-specials",
      "slots": {
       "weapon": [
        "Zaryte crossbow / Zorya's tome",
@@ -18650,6 +18902,7 @@
    "setups": [
     {
      "name": "Melee switch",
+     "key": "melee-switch",
      "slots": {
       "head": [
        "Torva full helm",
@@ -18718,6 +18971,7 @@
     },
     {
      "name": "Ranged switch",
+     "key": "ranged-switch",
      "slots": {
       "head": [
        "Masori mask (f) / Masori mask",
@@ -18783,6 +19037,7 @@
     },
     {
      "name": "Magic switch",
+     "key": "magic-switch",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -18843,6 +19098,7 @@
     },
     {
      "name": "Zebak",
+     "key": "zebak",
      "slots": {
       "weapon": [
        "Twisted bow",
@@ -18855,6 +19111,7 @@
     },
     {
      "name": "Kephri",
+     "key": "kephri",
      "slots": {
       "weapon": [
        "Osmumten's fang / Keris partisan of breaching",
@@ -18865,30 +19122,33 @@
     },
     {
      "name": "Akkha",
+     "key": "akkha",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
        "Eye of Ayak",
        "Bow of Faerdhinen / Toxic blowpipe",
-       "Eclipse atlatl / Eclipse moon armour / Osmumten's fang",
+       "Eclipse atlatl (With full Eclipse moon armour) / Osmumten's fang",
        "Crossbow + Sanguinesti staff / Trident of the Swamp"
       ]
      }
     },
     {
      "name": "Akkha's shadow",
+     "key": "akkha-s-shadow",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
        "Toxic blowpipe",
        "Bow of Faerdhinen / Eye of Ayak",
-       "Eclipse atlatl / Eclipse moon armour",
+       "Eclipse atlatl (With full Eclipse moon armour)",
        "Osmumten's fang"
       ]
      }
     },
     {
      "name": "Ba-Ba",
+     "key": "ba-ba",
      "slots": {
       "weapon": [
        "Osmumten's fang",
@@ -18901,17 +19161,19 @@
     },
     {
      "name": "Obelisk",
+     "key": "obelisk",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
        "Bow of Faerdhinen / Toxic blowpipe",
-       "Osmumten's fang / Eclipse atlatl / Eclipse moon armour",
+       "Osmumten's fang / Eclipse atlatl (With full Eclipse moon armour)",
        "Keris partisan of amascut / Zamorakian hasta"
       ]
      }
     },
     {
      "name": "Wardens (Phase 2)",
+     "key": "wardens-phase-2",
      "slots": {
       "weapon": [
        "Tumeken's shadow + Twisted bow",
@@ -18922,6 +19184,7 @@
     },
     {
      "name": "Core (Phase 2)",
+     "key": "core-phase-2",
      "slots": {
       "weapon": [
        "Dragon dagger + Elder maul / Bandos godsword",
@@ -18934,18 +19197,20 @@
     },
     {
      "name": "Wardens (Phase 3/4)",
+     "key": "wardens-phase-3-4",
      "slots": {
       "weapon": [
        "Tumeken's shadow",
        "Twisted bow",
        "Obligator / Eye of Ayak / Bow of Faerdhinen / Zaryte crossbow",
        "Armadyl crossbow / Dragon crossbow",
-       "Rune crossbow / Eclipse atlatl / Eclipse moon armour"
+       "Rune crossbow / Eclipse atlatl (With full Eclipse moon armour)"
       ]
      }
     },
     {
      "name": "Wardens (Phase 3/4 specials)",
+     "key": "wardens-phase-3-4-specials",
      "slots": {
       "weapon": [
        "Zaryte crossbow / Zorya's tome",
@@ -19063,6 +19328,7 @@
    "setups": [
     {
      "name": "First cape",
+     "key": "first-cape",
      "slots": {
       "head": [
        "Justiciar faceguard",
@@ -19130,6 +19396,7 @@
     },
     {
      "name": "On task",
+     "key": "on-task",
      "slots": {
       "head": [
        "Slayer helmet (i)"
@@ -19183,6 +19450,7 @@
     },
     {
      "name": "Mage tank",
+     "key": "mage-tank",
      "slots": {
       "head": [
        "Ancestral hat + Justiciar faceguard",
@@ -19294,6 +19562,7 @@
    "setups": [
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -19316,8 +19585,8 @@
       ],
       "ammo": [
        "Diamond ascension bolts (e) / Seeking dragon arrow",
-       "Dragon dart / Toxic blowpipe / Rada's blessing 4 / Seeking amethyst arrow / Dragon arrow",
-       "Amethyst dart / Toxic blowpipe / Any blessing",
+       "Dragon dart (for Toxic blowpipe) / Rada's blessing 4 / Seeking amethyst arrow / Dragon arrow",
+       "Amethyst dart (for Toxic blowpipe) / Any blessing",
        "Diamond dragon bolts (e) / Moonlight antler bolts",
        "Diamond bolts (e) / Broad bolts / Bolt rack / Rune arrow"
       ],
@@ -19362,7 +19631,7 @@
        "Mixed hide boots / Shayzien boots (5)"
       ],
       "ring": [
-       "Venator ring / Lightbearer / Blowpipe",
+       "Venator ring / Lightbearer (if using Blowpipe)",
        "Ring of the gods (i)",
        "Ring of suffering (i) / Granite ring (i)",
        "Ring of shadows / Explorer's ring 4"
@@ -19374,6 +19643,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Torva full helm",
@@ -19397,7 +19667,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Scythe of Vitur / Soulreaper axe",
@@ -19454,6 +19724,7 @@
     },
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i) / Ancestral hat",
@@ -19526,6 +19797,7 @@
     },
     {
      "name": "Pure",
+     "key": "pure",
      "slots": {
       "head": [
        "Mitre",
@@ -19599,6 +19871,7 @@
     },
     {
      "name": "Early-game iron",
+     "key": "early-game-iron",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -19620,9 +19893,9 @@
       ],
       "ammo": [
        "Bolt rack",
-       "Sunlight antler bolts / Hunters' sunlight crossbow",
+       "Sunlight antler bolts (Hunters' sunlight crossbow)",
        "Broad bolts / Diamond bolts (e)",
-       "Any blessing / Crystal bow"
+       "Any blessing (Crystal bow)"
       ],
       "weapon": [
        "Karil's crossbow",
@@ -19672,6 +19945,7 @@
     },
     {
      "name": "Ranged (Atlatl)",
+     "key": "ranged-atlatl",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -19831,6 +20105,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Oathplate helm",
@@ -19959,6 +20234,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -20037,6 +20313,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i)",
@@ -20204,6 +20481,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Helm of Neitiznot / Berserker helm",
@@ -20351,6 +20629,7 @@
    "setups": [
     {
      "name": "Ranged (crossbow)",
+     "key": "ranged-crossbow",
      "slots": {
       "head": [
        "Masori mask (f) / Void ranger helm",
@@ -20425,6 +20704,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Torva full helm / Slayer helmet (i)",
@@ -20518,6 +20798,7 @@
    "setups": [
     {
      "name": "Solo",
+     "key": "solo",
      "slots": {
       "head": [
        "Pyromancer hood",
@@ -20677,6 +20958,7 @@
    "setups": [
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Torva full helm / Oathplate helm",
@@ -20696,7 +20978,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Emberlight",
@@ -20734,7 +21016,7 @@
        "Lightbearer"
       ],
       "special": [
-       "Elder maul / Soulflame horn / Dragon warhammer / Soulflame horn",
+       "Elder maul (with Soulflame horn) / Dragon warhammer (with Soulflame horn)",
        "Emberlight / Bandos godsword",
        "Dragon claws / Burning claws",
        "Voidwaker / Saradomin godsword"
@@ -20743,6 +21025,7 @@
     },
     {
      "name": "Void flares",
+     "key": "void-flares",
      "slots": {
       "weapon": [
        "Purging staff / Occult necklace / Tormented bracelet"
@@ -20751,6 +21034,7 @@
     },
     {
      "name": "Mage",
+     "key": "mage",
      "slots": {
       "head": [
        "Ancestral hat",
@@ -20767,7 +21051,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Tumeken's shadow",
@@ -20919,6 +21203,7 @@
    "setups": [
     {
      "name": "Mining",
+     "key": "mining",
      "slots": {
       "head": [
        "Graceful hood",
@@ -21126,6 +21411,7 @@
    "setups": [
     {
      "name": "Magic",
+     "key": "magic",
      "slots": {
       "head": [
        "Slayer helmet (i) / Ancestral hat",
@@ -21145,7 +21431,7 @@
       ],
       "ammo": [
        "Rada's blessing 4",
-       "God blessing / Rada's blessing 3 / 2"
+       "God blessing / Rada's blessing 3 / Rada's blessing 2"
       ],
       "weapon": [
        "Tumeken's shadow / Eye of Ayak / Zorya's tome",
@@ -21196,6 +21482,7 @@
     },
     {
      "name": "Ranged",
+     "key": "ranged",
      "slots": {
       "head": [
        "Slayer helmet (i) / Masori mask (f)",
@@ -21269,6 +21556,7 @@
     },
     {
      "name": "Melee",
+     "key": "melee",
      "slots": {
       "head": [
        "Slayer helmet (i) / Torva full helm / Oathplate helm",
@@ -21330,6 +21618,7 @@
     },
     {
      "name": "Magic (Diary kill)",
+     "key": "magic-diary-kill",
      "slots": {
       "head": [
        "Serpentine helm / Ahrim's hood / Blue Moon helm",
@@ -21391,9 +21680,6 @@
   }
  ],
  "items": {
-  "(uncharged)": 28329,
-  "2": 22943,
-  "3": 13123,
   "Abyssal bludgeon": 13263,
   "Abyssal dagger": 13265,
   "Abyssal dagger (p++)": 13271,
@@ -21419,8 +21705,10 @@
   "Ahrim's staff": 4710,
   "Air battlestaff": 1397,
   "Amethyst arrow": 21326,
+  "Amethyst arrow (using Bone shortbow/Magic shortbow)": 21326,
   "Amethyst broad bolts": 21316,
   "Amethyst dart": 25849,
+  "Amethyst dart (for Toxic blowpipe)": 25849,
   "Amulet of accuracy": 1478,
   "Amulet of air": 34407,
   "Amulet of blood fury": 24780,
@@ -21433,7 +21721,7 @@
   "Amulet of rancour": 29801,
   "Amulet of sight": 34762,
   "Amulet of strength": 1725,
-  "Amulet of the Damned": 12851,
+  "Amulet of the Damned": 12853,
   "Amulet of torture": 19553,
   "Ancestral hat": 21018,
   "Ancestral robe bottom": 21024,
@@ -21446,6 +21734,7 @@
   "Ancient godsword": 26233,
   "Ancient mace": 11061,
   "Ancient sceptre": 27624,
+  "Ancient sceptre (with Tome of Fire)": 27624,
   "Ancient staff": 4675,
   "Ancient wyvern shield": 21633,
   "Angler boots": 13261,
@@ -21455,6 +21744,7 @@
   "Anti-dragon shield": 1540,
   "Antler guard": 31081,
   "Any blessing": 20226,
+  "Any blessing (Crystal bow)": 20220,
   "Any god blessing": 20220,
   "Any god book": 3844,
   "Any mitre": 10452,
@@ -21474,6 +21764,7 @@
   "Ardougne cloak 3": 13123,
   "Ardougne cloak 3/2/1": 13122,
   "Ardougne cloak 4": 13124,
+  "Ardougne cloak 4 (if using Webweaver/Craw's bow)": 13124,
   "Ardougne cloak 4/3": 13124,
   "Arkan blade": 30955,
   "Armadyl bracers": 12506,
@@ -21485,8 +21776,8 @@
   "Armadyl d'hide boots": 19930,
   "Armadyl helmet": 11826,
   "Arrows": 882,
-  "Ascension bolts": 34684,
   "Ascension crossbows": 34681,
+  "Ascension crossbows (with Ascension bolts)": 34681,
   "Atlatl dart": 28991,
   "Ava's accumulator": 10499,
   "Ava's assembler": 22109,
@@ -21592,6 +21883,7 @@
   "Boots of Brimstone": 22951,
   "Boots of lightness": 88,
   "Bow of Faerdhinen": 25865,
+  "Bow of Faerdhinen (With Crystal armour)": 25865,
   "Bracelet of slaughter": 21183,
   "Brimstone ring": 22975,
   "Broad arrows": 4160,
@@ -21604,8 +21896,8 @@
   "Cape of Accomplishment (t)": 9751,
   "Cape of Legends": 1052,
   "Cape of accomplishment": 9751,
-  "Celestial ring": 25539,
-  "Celestial signet": 25543,
+  "Celestial ring": 25541,
+  "Celestial signet": 25545,
   "Chaos gauntlets": 777,
   "Climbing boots": 3105,
   "Coif": 1169,
@@ -21613,16 +21905,18 @@
   "Combat bracelet": 11118,
   "Composite bow": 10284,
   "Confliction gauntlets": 31106,
-  "Craw's bow": 22547,
+  "Craw's bow": 22550,
   "Crimson kisten": 33631,
   "Crossbow": 21902,
-  "Crystal armour": 23975,
   "Crystal body": 23975,
+  "Crystal body (with Bow of Faerdhinen)": 23975,
   "Crystal bow": 23983,
   "Crystal halberd": 23987,
   "Crystal harpoon": 23762,
   "Crystal helm": 23971,
+  "Crystal helm (with Bow of Faerdhinen)": 23971,
   "Crystal legs": 23979,
+  "Crystal legs (with Bow of Faerdhinen)": 23979,
   "Crystal pickaxe": 23680,
   "Crystal shield": 23991,
   "Dagon'hai hat": 24288,
@@ -21641,6 +21935,7 @@
   "Dharok's platebody": 4720,
   "Dharok's platelegs": 4722,
   "Diamond ascension bolts (e)": 34696,
+  "Diamond ascension bolts (e) (using Ascension crossbows)": 34696,
   "Diamond bolts (e)": 9243,
   "Diamond dragon bolts (e)": 21946,
   "Dinh's bulwark": 21015,
@@ -21648,6 +21943,7 @@
   "Dizana's quiver (uncharged)": 28947,
   "Dragon 2h sword": 7158,
   "Dragon arrow": 11212,
+  "Dragon arrow (if using a venator bow)": 11212,
   "Dragon axe": 6739,
   "Dragon boots": 11840,
   "Dragon chainbody": 3140,
@@ -21657,16 +21953,16 @@
   "Dragon dagger (p++)": 1231,
   "Dragon dagger(p++)": 5698,
   "Dragon dart": 11230,
-  "Dragon darts": 11230,
+  "Dragon dart (for Toxic blowpipe)": 11230,
   "Dragon defender": 12954,
   "Dragon gloves": 7461,
   "Dragon halberd": 3204,
   "Dragon harpoon": 21028,
   "Dragon hasta": 22731,
   "Dragon hunter crossbow": 21012,
+  "Dragon hunter crossbow (with Ruby dragon bolts (e))": 21012,
   "Dragon hunter lance": 22978,
   "Dragon hunter wand": 30070,
-  "Dragon javelin": 19484,
   "Dragon knife": 22804,
   "Dragon mace": 1434,
   "Dragon pickaxe": 11920,
@@ -21678,6 +21974,7 @@
   "Dragon sq shield": 1187,
   "Dragon thrownaxe": 20849,
   "Dragon warhammer": 13576,
+  "Dragon warhammer (with Soulflame horn)": 13576,
   "Dragonbone necklace": 22111,
   "Dragonfire shield": 11283,
   "Dragonfire ward": 22002,
@@ -21692,11 +21989,12 @@
   "Eclipse Moon helm": 29010,
   "Eclipse Moon tassets": 29007,
   "Eclipse atlatl": 29000,
-  "Eclipse moon armour": 29004,
+  "Eclipse atlatl (With full Eclipse moon armour)": 29000,
   "Elder chaos hood": 20595,
   "Elder chaos robe": 20520,
   "Elder chaos top": 20517,
   "Elder maul": 21003,
+  "Elder maul (with Soulflame horn)": 21003,
   "Eldritch Nightmare staff": 24425,
   "Elemental amulet": 34428,
   "Elemental staff": 1401,
@@ -21737,6 +22035,7 @@
   "Glacial temotli": 29889,
   "Goblin paint cannon": 12727,
   "God blessing": 20226,
+  "God blessing (Toxic blowpipe or Bow of Faerdhinen)": 20226,
   "God book": 3840,
   "God cape": 2413,
   "God capes": 2412,
@@ -21781,7 +22080,7 @@
   "Hardleather body": 1131,
   "Harmonised Nightmare staff": 24423,
   "Harralander tar": 10145,
-  "Heavy ballista": 19481,
+  "Heavy ballista (with Dragon javelin)": 19481,
   "Helm of Neitiznot": 10828,
   "Hitpoints cape": 9768,
   "Hitpoints cape(t)": 9769,
@@ -21799,6 +22098,7 @@
   "Hunter camo legs": 10059,
   "Hunter camo top": 10057,
   "Hunters' sunlight crossbow": 28869,
+  "Hunters' sunlight crossbow (with Moonlight antler bolts)": 28869,
   "Iban's staff": 1409,
   "Iban's staff (u)": 12658,
   "Ice ancient sceptre": 28262,
@@ -21830,6 +22130,7 @@
   "Justiciar legguards": 22328,
   "Karil's coif": 4732,
   "Karil's crossbow": 4734,
+  "Karil's crossbow (with Bolt rack)": 4734,
   "Karil's leatherskirt": 4738,
   "Karil's leathertop": 4736,
   "Keris partisan": 25979,
@@ -21845,6 +22146,8 @@
   "Leather gloves": 1059,
   "Leather vambraces": 1063,
   "Lightbearer": 25975,
+  "Lightbearer (if using Blowpipe)": 25975,
+  "Lightbearer (with a Zaryte crossbow switch)": 25975,
   "Lunar ring": 9104,
   "Mage's book": 6889,
   "Magic comp bow": 10284,
@@ -21858,6 +22161,7 @@
   "Masori body (f)": 27238,
   "Masori chaps": 27232,
   "Masori chaps (f)": 27241,
+  "Masori chaps (if comfortable with the risk)": 27232,
   "Masori mask": 27226,
   "Masori mask (f)": 27235,
   "Master wand": 6914,
@@ -21881,6 +22185,7 @@
   "Mooleta": 33101,
   "Moonclan boots": 9073,
   "Moonlight antler bolts": 28878,
+  "Moonlight antler bolts (using Hunters' sunlight crossbow)": 28878,
   "Mystic boots": 4097,
   "Mystic dust staff": 20739,
   "Mystic fire staff": 1401,
@@ -21935,7 +22240,10 @@
   "Rada's blessing 2/3": 22943,
   "Rada's blessing 3": 22945,
   "Rada's blessing 3/2": 22945,
+  "Rada's blessing 3/2 (if using Webweaver/Craw's bow)": 22945,
   "Rada's blessing 4": 22947,
+  "Rada's blessing 4 (if using Webweaver/Craw's bow)": 22947,
+  "Rada's blessing 4 (if using a toxic blowpipe)": 22947,
   "Rada's blessings": 22945,
   "Ranger boots": 2577,
   "Ranger gloves": 19994,
@@ -21952,10 +22260,10 @@
   "Red spiky vambraces": 10083,
   "Regen bracelet": 11133,
   "Ring of dueling": 2552,
-  "Ring of endurance": 24844,
+  "Ring of endurance": 24736,
   "Ring of life": 2570,
   "Ring of recoil": 2550,
-  "Ring of shadows": 28329,
+  "Ring of shadows": 28327,
   "Ring of shadows (uncharged)": 28329,
   "Ring of suffering": 19550,
   "Ring of suffering (i)": 19710,
@@ -21972,6 +22280,7 @@
   "Rune boots": 4131,
   "Rune chainbody": 1113,
   "Rune crossbow": 9185,
+  "Rune crossbow (with Broad bolts)": 9185,
   "Rune defender": 8850,
   "Rune full helm": 1163,
   "Rune gloves": 7460,
@@ -22001,7 +22310,10 @@
   "Scorching bow": 29591,
   "Scythe of Vitur": 22325,
   "Seeking amethyst arrow": 33589,
+  "Seeking amethyst arrow (using Bone shortbow)": 33589,
   "Seeking dragon arrow": 33595,
+  "Seeking dragon arrow (if using twisted bow)": 33595,
+  "Seeking dragon arrow (using Twisted bow)": 33595,
   "Seeking rune arrow": 33583,
   "Seercull": 6724,
   "Seers ring (i)": 11770,
@@ -22011,6 +22323,8 @@
   "Silly jester boots": 10839,
   "Skillcape (t)": 9751,
   "Slayer helmet (i)": 11865,
+  "Slayer helmet (i) (if on task)": 11865,
+  "Slayer helmet (i) (on kalphite task only)": 11865,
   "Slayer's staff": 4170,
   "Slayer's staff (e)": 21255,
   "Smoke battlestaff": 11998,
@@ -22047,6 +22361,7 @@
   "Sulphur blades": 29084,
   "Sunfire fanatic cuirass": 28936,
   "Sunlight antler bolts": 28872,
+  "Sunlight antler bolts (Hunters' sunlight crossbow)": 28872,
   "Tarromin tar": 10144,
   "Tecu salamander": 28834,
   "Thammaron's sceptre": 22555,
@@ -22067,6 +22382,12 @@
   "Torva platelegs": 26386,
   "Toxic Staff of the Dead": 12904,
   "Toxic blowpipe": 12926,
+  "Toxic blowpipe (Dragon darts)": 12926,
+  "Toxic blowpipe (with Amethyst dart)": 12926,
+  "Toxic blowpipe (with Dragon dart or Amethyst dart)": 12926,
+  "Toxic blowpipe (with Dragon dart)": 12926,
+  "Toxic blowpipe (with amethyst darts or better)": 12926,
+  "Toxic blowpipe (with rune or better darts)": 12926,
   "Treasonous ring (i)": 12692,
   "Trident of the Seas": 11905,
   "Trident of the Swamp": 12899,
@@ -22074,6 +22395,7 @@
   "Tumeken's shadow": 27275,
   "Twinflame staff": 30634,
   "Twisted bow": 20997,
+  "Twisted bow (with rune or better arrows)": 20997,
   "Twisted buckler": 21000,
   "Tyrannical ring (i)": 12691,
   "Ultor ring": 28307,
@@ -22095,25 +22417,29 @@
   "Vestment cloak": 10448,
   "Vestment robe legs": 10468,
   "Vestment robe top": 10458,
-  "Viggora's chainmace": 22542,
+  "Viggora's chainmace": 22545,
   "Virtus mask": 26241,
   "Virtus robe bottom": 26245,
   "Virtus robe top": 26243,
-  "Void Knight equipment": 8839,
   "Void knight gloves": 8842,
+  "Void knight gloves (if using Void Knight equipment)": 8842,
   "Void knight mace": 8841,
   "Void knight robe": 8840,
+  "Void knight robe (if using Void Knight equipment)": 8840,
   "Void knight top": 8839,
+  "Void knight top (if using Void Knight equipment)": 8839,
   "Void mage helm": 11663,
+  "Void mage helm (if using Void Knight equipment)": 11663,
   "Void melee helm": 11665,
   "Void ranger helm": 11664,
+  "Void ranger helm (if using Void Knight equipment)": 11664,
+  "Void ranger helm (if using void)": 11664,
   "Voidwaker": 27690,
   "Volatile Nightmare staff": 24424,
   "War blessing": 20232,
   "Warm clothing": 10941,
   "Warped sceptre": 28585,
   "Warrior ring (i)": 11772,
-  "Webweaver": 27655,
   "Webweaver bow": 27655,
   "Willow shortbow": 849,
   "Wizard boots": 2579,
@@ -22133,20 +22459,15 @@
   "Zamorakian hasta": 11889,
   "Zamorakian spear": 11824,
   "Zaryte crossbow": 26374,
+  "Zaryte crossbow (Ruby bolts (e))": 26374,
   "Zaryte vambraces": 26235,
   "Zealot's helm": 25438,
   "Zealot's robe bottom": 25436,
   "Zealot's robe top": 25434,
   "Zombie axe": 28810,
   "Zombie helmet": 30321,
-  "Zorya's tome": 34727,
-  "amethyst dart": 25849,
+  "Zorya's tome": 34725,
   "dragon bolts": 21905,
-  "moonlight antler bolts": 28878,
-  "rune": 892,
-  "toxic blowpipe": 12926,
-  "twisted bow": 20997,
-  "venator bow": 27610,
-  "void": 8839
+  "moonlight antler bolts": 28878
  }
 }

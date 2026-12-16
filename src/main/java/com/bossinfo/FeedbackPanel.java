@@ -42,7 +42,7 @@ class FeedbackPanel extends JPanel
 	private static final int TEXT_WIDTH = 200;
 	private static final int TITLE_LENGTH = 60;
 
-	private final JComboBox<String> kind = new JComboBox<>(KINDS);
+	private final JComboBox<String> kind = new Dropdown<>(KINDS);
 	private final JTextArea text = new JTextArea(8, 0);
 	private final JLabel about = Ui.label("", FontManager.getRunescapeSmallFont(), Ui.LABEL_COLOR);
 	private final JLabel counter = Ui.label("", FontManager.getRunescapeSmallFont(), Ui.LABEL_COLOR);
@@ -60,7 +60,7 @@ class FeedbackPanel extends JPanel
 		JButton back = new JButton("Back", new ImageIcon(Ui.backArrow(ColorScheme.LIGHT_GRAY_COLOR)));
 		back.setFocusable(false);
 		back.setHorizontalAlignment(SwingConstants.LEFT);
-		back.addActionListener(e -> onBack.run());
+		back.addActionListener(Ui.singleClick(onBack));
 		JPanel top = new JPanel(new BorderLayout());
 		top.setBackground(ColorScheme.DARK_GRAY_COLOR);
 		top.setBorder(new EmptyBorder(PluginPanel.BORDER_OFFSET, PluginPanel.BORDER_OFFSET, 4,
@@ -125,7 +125,7 @@ class FeedbackPanel extends JPanel
 
 		open.setFocusable(false);
 		open.setToolTipText("Opens a new GitHub issue with your text in the browser");
-		open.addActionListener(e -> openIssue());
+		open.addActionListener(Ui.singleClick(this::openIssue));
 		card.add(Ui.fillWidth(open));
 		card.add(Box.createVerticalStrut(4));
 		status.setAlignmentX(Ui.LEFT);

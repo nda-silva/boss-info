@@ -39,4 +39,19 @@ public enum GearSlot
 	private final String key;
 	private final String label;
 	private final int emptySprite;
+
+	/**
+	 * The slot with this template key, or null.
+	 */
+	static GearSlot byKey(String key)
+	{
+		for (GearSlot slot : values())
+		{
+			if (slot.key.equals(key))
+			{
+				return slot;
+			}
+		}
+		return null;
+	}
 }

@@ -18,6 +18,7 @@ import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.events.PluginMessage;
+import net.runelite.client.events.ProfileChanged;
 import net.runelite.client.events.RuneScapeProfileChanged;
 import net.runelite.client.hiscore.HiscoreClient;
 import net.runelite.client.hiscore.HiscoreEndpoint;
@@ -52,9 +53,6 @@ public class BossInfoPlugin extends Plugin
 	private ClientToolbar clientToolbar;
 
 	@Inject
-	private ConfigManager configManager;
-
-	@Inject
 	private BossInfoConfig config;
 
 	@Inject
@@ -65,6 +63,9 @@ public class BossInfoPlugin extends Plugin
 
 	@Inject
 	private GameIconSource iconSource;
+
+	@Inject
+	private ConfigGearPrefs gearPrefs;
 
 	@Inject
 	private HiscoreClient hiscoreClient;
@@ -95,7 +96,7 @@ public class BossInfoPlugin extends Plugin
 	protected void startUp()
 	{
 		repository.load();
-		panel = new BossInfoPanel(repository, config, iconSource, killCounts::info, this::saveGearTier, routes,
+		panel = new BossInfoPanel(repository, config, iconSource, killCounts::info, gearPrefs, routes,
 			this::onPanelOpened, () -> panelOpen = false, developerMode);
 
 		BufferedImage icon = ImageUtil.loadImageResource(getClass(), "panel_icon.png");
@@ -194,6 +195,36 @@ public class BossInfoPlugin extends Plugin
 		}
 	}
 
+	/**
+	 * Another RuneLite profile has other settings, Custom gear included.
+	 */
+	@Subscribe
+	public void onProfileChanged(ProfileChanged event)
+	{
+		reloadBoss();
+	}
+
+	/**
+	 * The plugin's Reset button: the settings go back to their defaults, and Custom gear goes too. Kill counts stay.
+	 */
+	@Override
+	public void resetConfiguration()
+	{
+		gearPrefs.removeAllCustom();
+		reloadBoss();
+	}
+
+	private void reloadBoss()
+	{
+		SwingUtilities.invokeLater(() ->
+		{
+			if (panel != null)
+			{
+				panel.reloadBoss();
+			}
+		});
+	}
+
 	@Subscribe
 	public void onRuneScapeProfileChanged(RuneScapeProfileChanged event)
 	{
@@ -219,17 +250,6 @@ public class BossInfoPlugin extends Plugin
 		panelOpen = true;
 		queueRefresh(false);
 		lookUpHiscores();
-	}
-
-	/**
-	 * Called by the panel's tier dropdown; the setting change comes back through {@link #onConfigChanged}.
-	 */
-	private void saveGearTier(GearTier tier)
-	{
-		if (tier != null && tier != config.gearTier())
-		{
-			configManager.setConfiguration(BossInfoConfig.GROUP, BossInfoConfig.GEAR_TIER_KEY, tier);
-		}
 	}
 
 	/**

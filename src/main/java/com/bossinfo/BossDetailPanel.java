@@ -53,8 +53,7 @@ class BossDetailPanel extends JPanel
 
 	private final BossRepository repository;
 	private final IconSource icons;
-	private final BossInfoConfig config;
-	private final Consumer<GearTier> tierSaver;
+	private final GearPrefs gearPrefs;
 	private final Waypoints waypoints;
 	private final Consumer<Boss> onFeedback;
 	private final boolean devTools;
@@ -71,13 +70,12 @@ class BossDetailPanel extends JPanel
 	private GearPanel gearPanel;
 	private Function<Boss, KillCountInfo> killCounts = b -> KillCountInfo.NONE;
 
-	BossDetailPanel(BossRepository repository, IconSource icons, BossInfoConfig config, Consumer<GearTier> tierSaver,
+	BossDetailPanel(BossRepository repository, IconSource icons, GearPrefs gearPrefs,
 		Waypoints waypoints, Runnable onBack, Consumer<Boss> onFeedback, boolean devTools)
 	{
 		this.repository = repository;
 		this.icons = icons;
-		this.config = config;
-		this.tierSaver = tierSaver;
+		this.gearPrefs = gearPrefs;
 		this.waypoints = waypoints;
 		this.onFeedback = onFeedback;
 		this.devTools = devTools;
@@ -89,7 +87,7 @@ class BossDetailPanel extends JPanel
 		back.setFocusable(false);
 		back.setHorizontalAlignment(SwingConstants.LEFT);
 		back.setToolTipText("Back to the boss list");
-		back.addActionListener(e -> onBack.run());
+		back.addActionListener(Ui.singleClick(onBack));
 		JPanel top = new JPanel(new BorderLayout());
 		top.setBackground(ColorScheme.DARK_GRAY_COLOR);
 		top.setBorder(new EmptyBorder(PluginPanel.BORDER_OFFSET, PluginPanel.BORDER_OFFSET, 4,
@@ -291,16 +289,16 @@ class BossDetailPanel extends JPanel
 		path.setFocusable(false);
 		path.setToolTipText(Ui.html("Show the way to " + route.name + ": a route in Reimagined World Map or Shortest "
 			+ "Path when one is on, otherwise a marker on your world map.", 220));
-		path.addActionListener(e -> status.setText(Ui.html(waypoints.show(boss), TEXT_WIDTH)));
+		path.addActionListener(Ui.singleClick(() -> status.setText(Ui.html(waypoints.show(boss), TEXT_WIDTH))));
 
 		JButton clear = new JButton("Clear");
 		clear.setFocusable(false);
 		clear.setToolTipText("Remove the route or marker made here");
-		clear.addActionListener(e ->
+		clear.addActionListener(Ui.singleClick(() ->
 		{
 			waypoints.clear();
 			status.setText(Ui.html(idle, TEXT_WIDTH));
-		});
+		}));
 
 		JPanel buttons = new JPanel(new BorderLayout(4, 0));
 		buttons.setOpaque(false);
@@ -377,7 +375,7 @@ class BossDetailPanel extends JPanel
 		combat.add(Ui.heading("Combat"));
 		if (boss.forms.size() > 1)
 		{
-			JComboBox<String> forms = new JComboBox<>();
+			JComboBox<String> forms = new Dropdown<>();
 			for (BossForm f : boss.forms)
 			{
 				forms.addItem(f.name);
@@ -472,7 +470,7 @@ class BossDetailPanel extends JPanel
 		gearPanel = null;
 		if (!boss.setups.isEmpty())
 		{
-			gearPanel = new GearPanel(boss, repository, icons, config.gearTier(), tierSaver);
+			gearPanel = new GearPanel(boss, repository, icons, gearPrefs);
 			card.add(gearPanel);
 		}
 		else
@@ -496,7 +494,7 @@ class BossDetailPanel extends JPanel
 		JButton feedback = new JButton("Send feedback");
 		feedback.setFocusable(false);
 		feedback.setToolTipText("Suggest an idea or report wrong info about " + boss.name);
-		feedback.addActionListener(e -> onFeedback.accept(boss));
+		feedback.addActionListener(Ui.singleClick(() -> onFeedback.accept(boss)));
 
 		JPanel card = new JPanel();
 		card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
@@ -512,7 +510,7 @@ class BossDetailPanel extends JPanel
 		JButton button = new JButton(text);
 		button.setFocusable(false);
 		button.setToolTipText("Open " + page + " on the OSRS Wiki");
-		button.addActionListener(e -> Ui.openWiki(page));
+		button.addActionListener(Ui.singleClick(() -> Ui.openWiki(page)));
 		return button;
 	}
 

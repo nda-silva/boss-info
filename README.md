@@ -18,8 +18,10 @@ A side panel with every boss on the hiscores, shown with the game's own boss ico
   immunities and combat levels.
 - **Recommended gear**: the setups from the wiki's strategy guide, laid out like the equipment screen. Pick a
   **style** (the setups the guide lists, such as melee or ranged) and a **tier**: high shows the best item the wiki
-  lists for each slot, low the last one listed, mid the one in between. Hover a slot for its alternatives and click it
-  to open the item on the wiki.
+  lists for each slot, low the last one listed, mid the one in between. Click a slot to see its other options in
+  its row, worse ones on the left and better ones on the right, and click one to use it instead. Your picks become
+  that style's **Custom** gear, saved with your settings: the boss opens on it next time, and Reset takes it away.
+  Click an item's name to open it on the wiki.
 - Buttons to open the boss's wiki page and strategy guide.
 - **Suggestions & feedback**: write an idea or report wrong info, and it opens a new issue on this repository with
   your text filled in, for you to check and submit. Nothing is sent from the game.
@@ -37,8 +39,10 @@ Kill counts are kept per account (RuneScape profile).
 
 - **Show boss names**: names under the icons (three bosses per row), or icons only (four per row)
 - **Show kill counts in grid**: the kill count in the corner of each boss
+- **Show kill arrow**: a small arrow rising beside a kill count that a kill just raised
 - **Look up hiscores**: fill in kill counts from the official hiscores when you open the panel
-- **Gear tier**: which tier of gear to show; also changed from the panel
+- **Gear tier**: which tier of gear to show; also changed from the panel. Styles with your Custom gear show it
+  instead. The plugin's Reset button removes all Custom gear too.
 
 ## Data
 
@@ -54,7 +58,14 @@ python scripts/build_boss_data.py --cache DIR
 ```
 
 This writes `src/main/resources/com/bossinfo/bosses.json`; `--cache` keeps the wiki's answers in `DIR` so re-running
-only re-parses them. The bosses, their wiki pages and categories are listed at the top of the script.
+only re-parses them (pass `--generated` with the date they were fetched). The bosses, their wiki pages and categories
+are listed at the top of the script.
+
+Custom gear is saved under each setup's key, such as `melee-low-level`. When the wiki renames or removes a setup, or
+adds one that shifts the numbered ones ("Magic #2"), the script stops rather than lose or mix up players' Custom gear:
+give the setups their old keys in `SETUP_KEYS`, or list removed ones in `RETIRED_SETUP_KEYS`, whose keys no new setup
+gets. It also prints a line to check for each option it finds in brackets, such as the Masori chaps of "Black d'hide
+chaps (Masori chaps if comfortable with the risk)".
 
 ## Development
 

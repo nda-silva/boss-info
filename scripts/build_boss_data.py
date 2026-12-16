@@ -438,6 +438,14 @@ ITEM_ALIASES = {
     "Void Knight equipment": "Void knight top",
 }
 
+# Players' Custom gear is saved under each setup's key, so a published key must never change. The key is the
+# setup's name in lower case with dashes ("Melee (Low level)" -> "melee-low-level"). When the wiki renames a setup,
+# keep its old key here: (boss id, new setup name) -> old key. The build stops when a published key disappears.
+SETUP_KEYS = {}
+# (boss id, key) of setups the wiki removed for good; players' Custom gear for them is no longer shown. The build
+# stops when a new setup would get such a key.
+RETIRED_SETUP_KEYS = set()
+
 SLOT_ALIASES = {"torso": "body", "gloves": "hands", "boots": "feet"}
 SLOTS = ["head", "cape", "neck", "ammo", "weapon", "body", "shield", "legs", "hands", "feet", "ring", "special", "2h"]
 
@@ -448,13 +456,18 @@ SLOTS = ["head", "cape", "neck", "ammo", "weapon", "body", "shield", "legs", "ha
 class Wiki:
     def __init__(self, cache):
         self.cache = cache
+        self._index = None
+        self._conflicts = set()
         if cache:
             os.makedirs(cache, exist_ok=True)
 
-    def _get(self, params):
+    def _path(self, params):
         url = API + "?" + urllib.parse.urlencode(params)
-        key = hashlib.sha1(url.encode("utf-8")).hexdigest()
-        path = os.path.join(self.cache, key + ".json") if self.cache else None
+        return url, os.path.join(self.cache, hashlib.sha1(url.encode("utf-8")).hexdigest() + ".json") \
+            if self.cache else None
+
+    def _get(self, params):
+        url, path = self._path(params)
         if path and os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 return json.load(f)
@@ -470,6 +483,7 @@ class Wiki:
                 print("  retrying after error:", ex, file=sys.stderr)
                 time.sleep(5 * (attempt + 1))
         if path:
+            data["fetched"] = int(time.time())
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(data, f)
         time.sleep(1)  # be gentle with the wiki
@@ -481,9 +495,14 @@ class Wiki:
         titles = sorted(set(titles))
         for i in range(0, len(titles), 50):
             batch = titles[i:i + 50]
-            data = self._get({"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
-                              "titles": "|".join(batch), "format": "json", "formatversion": "2",
-                              "redirects": "1"})
+            params = {"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+                      "titles": "|".join(batch), "format": "json", "formatversion": "2", "redirects": "1"}
+            path = self._path(params)[1]
+            cached = self._from_cache(batch) if path and not os.path.exists(path) else None
+            if cached is not None:
+                out.update(cached)
+                continue
+            data = self._get(params)
             q = data.get("query", {})
             norm = {n["from"]: n["to"] for n in q.get("normalized", [])}
             redirects = {r["from"]: (r["to"], r.get("tofragment")) for r in q.get("redirects", [])}
@@ -498,6 +517,56 @@ class Wiki:
                 if page and "revisions" in page:
                     text = page["revisions"][0]["slots"]["main"]["content"]
                 out[t] = (resolved, fragment, text)
+        return out
+
+    def _from_cache(self, batch):
+        """
+        Answers a batch from all the cached answers together, or None when they don't cover it. Batches change when
+        a title is added or dropped, so this lets a re-run from the --cache re-parse without fetching again. Each
+        title comes from the newest answer that has it, followed through that answer's own redirects. Answers saved
+        before the "fetched" stamp count from their file's time, so copy a cache with its file times.
+        """
+        if self._index is None:
+            answers = []
+            for name in sorted(os.listdir(self.cache)):
+                path = os.path.join(self.cache, name)
+                if not name.endswith(".json") or not os.path.isfile(path):
+                    continue
+                try:
+                    with open(path, encoding="utf-8") as f:
+                        data = json.load(f)
+                except (OSError, ValueError) as ex:
+                    print("  skipping %s in the cache: %s" % (name, ex), file=sys.stderr)
+                    continue
+                if isinstance(data, dict):
+                    answers.append((data.get("fetched", os.path.getmtime(path)), name, data.get("query", {})))
+            index, conflicts = {}, set()
+            for _, _, q in sorted(answers, key=lambda a: (a[0], a[1])):
+                norm = {n["from"]: n["to"] for n in q.get("normalized", [])}
+                redirects = {r["from"]: (r["to"], r.get("tofragment")) for r in q.get("redirects", [])}
+                pages = {p["title"]: p for p in q.get("pages", [])}
+                for t in set(norm) | set(redirects) | set(pages):
+                    resolved = norm.get(t, t)
+                    fragment = None
+                    if resolved in redirects:
+                        resolved, fragment = redirects[resolved]
+                    page = pages.get(resolved)
+                    if page is None:
+                        continue
+                    entry = (resolved, fragment, page["revisions"][0]["slots"]["main"]["content"]
+                             if "revisions" in page else None)
+                    if t in index and index[t] != entry:
+                        conflicts.add(t)
+                    index[t] = entry
+            self._index, self._conflicts = index, conflicts
+        out = {}
+        for t in batch:
+            if t not in self._index:
+                return None
+            out[t] = self._index[t]
+        older = self._conflicts.intersection(batch)
+        if older:
+            print("  %d titles have older answers in the cache too; using the newest" % len(older), file=sys.stderr)
         return out
 
 
@@ -867,7 +936,11 @@ LINK_TEMPLATES = ("plink", "plinkp", "plinkt")
 
 
 def parse_cell(value):
-    """A gear cell -> [(page, display, pic, combo)] with combo=True when joined to the previous one by '+'."""
+    """
+    A gear cell -> [(page, display, pic, combo, note)] with combo=True when joined to the previous one by '+' (see
+    joins), and the note that says when to use the item, such as "(on kalphite task only)".
+    """
+    value = re.sub(r"<!--.*?-->", "", value, flags=re.S)
     value = remove_templates(value, ["efn", "Efn", "GEP", "NoCoins", "coins", "Coins", "SCP"])
     value = re.sub(r"<ref[^>]*/>", "", value)
     value = re.sub(r"<ref[^>]*>.*?</ref>", "", value, flags=re.S)
@@ -879,31 +952,164 @@ def parse_cell(value):
         value = value.replace("{{" + inner + "}}", "|".join(pos))
 
     tokens = []
-    pattern = re.compile(r"\{\{\s*(?:plink|plinkp|plinkt|Plink|Plinkp)\s*\|[^{}]*\}\}|\[\[(?!File:|Image:)[^\]]+\]\]",
-                         re.I)
+    links = list(LINK_PATTERN.finditer(value))
+    notes, bracket_notes = note_spans(value, links)
+    depths = bracket_depths(value, links)
+    in_notes = set().union(*(inside for _, inside in notes.values())) if notes else set()
     last = 0
-    for m in pattern.finditer(value):
-        between = value[last:m.start()]
-        last = m.end()
-        raw = m.group(0)
-        if raw.startswith("{{"):
-            pos, named, _ = split_params(raw[2:-2])
-            if not pos:
-                continue
-            page = pos[0]
-            display = named.get("txt") or page
-            pic = named.get("pic")
-        else:
-            inner = raw[2:-2]
-            page, _, display = inner.partition("|")
-            display = display or page
-            pic = None
-        page = page.strip()
+    word_note = False
+    for i, m in enumerate(links):
+        start, last = last, m.end()
+        between = value[start:m.start()]
+        if i in in_notes:
+            continue
+        page, display, pic = link_target(m.group(0))
         if not page or page.startswith("#") or page.lower().startswith(("category:", "file:")):
             continue
-        combo = bool(tokens) and "+" in between
-        tokens.append(dict(page=page, display=clean(display), pic=pic.strip() if pic else None, combo=combo))
+        words = re.sub(r"\s+", " ", between).strip()
+        if tokens and words.lower() in NOTE_WORDS:
+            # "Amethyst arrow using Bone shortbow": the bow says how to use the arrow, it is no option of its own
+            note = "(%s %s)" % (words, clean(display))
+            tokens[-1]["note"] = (tokens[-1]["note"] + " " if tokens[-1].get("note") else "") + note
+            word_note = True
+            continue
+        if word_note and words == "/" and not re.match(r"\{\{\s*plink\s*\|", m.group(0), re.I):
+            # "... using {{plinkp|Bone shortbow}} / {{plinkp|Magic shortbow}}": options are {{plink}}s, so a bare
+            # picture or link after such a note names another way to use the item
+            tokens[-1]["note"] = tokens[-1]["note"][:-1] + "/" + clean(display) + ")"
+            continue
+        word_note = False
+        combo = bool(tokens) and joins(value, depths, start, m.start())
+        tokens.append(dict(page=page, display=clean(display), pic=pic.strip() if pic else None, combo=combo,
+                           note=notes[i][0] if i in notes else bracket_notes.get(i), bracket=i in bracket_notes))
     return tokens
+
+
+def bracket_depths(value, links):
+    """
+    How deep in brackets each character of a cell is. Brackets in links don't count: the "(ri)" of
+    {{plink|Ring of suffering (ri)}} is part of a name.
+    """
+    in_links = set()
+    for m in links:
+        in_links.update(range(m.start(), m.end()))
+    depths, depth = [], 0
+    for k, char in enumerate(value):
+        if char == ")" and depth and k not in in_links:
+            depth -= 1
+        depths.append(depth)
+        if char == "(" and k not in in_links:
+            depth += 1
+    return depths
+
+
+def joins(value, depths, start, end):
+    """
+    Whether the text between two links, value[start:end], joins them with a '+'. A '+' in brackets that leave either
+    link out joins nothing, such as the bonus in "{{plink|Ancient staff}} (+15) / ..." or the level in
+    "{{plink|Bow of Faerdhinen}} (or at 85+ Ranged {{plinkp|Twisted bow}})", and neither does a bonus such as "+15".
+    """
+    level = min(depths[start], depths[end])
+    return any(value[k] == "+" and depths[k] <= level and not re.match(r"\s*\d", value[k + 1:k + 4])
+               for k in range(start, end))
+
+
+LINK_PATTERN = re.compile(r"\{\{\s*(?:plink|plinkp|plinkt|Plink|Plinkp)\s*\|[^{}]*\}\}|\[\[(?!File:|Image:)[^\]]+\]\]",
+                          re.I)
+# Words that make the link after them a note on the item before: "Dragon dart for [[Toxic blowpipe]]"
+NOTE_WORDS = {"using", "for", "with", "if using", "if on", "on"}
+
+
+def link_target(raw):
+    """A {{plink}} or [[link]] -> (page, display text, pic)."""
+    if raw.startswith("{{"):
+        pos, named, _ = split_params(raw[2:-2])
+        if not pos:
+            return "", "", None
+        return pos[0].strip(), named.get("txt") or pos[0], named.get("pic")
+    page, _, display = raw[2:-2].partition("|")
+    return page.strip(), display or page, None
+
+
+def note_spans(value, links):
+    """
+    Notes in brackets right after an item that link other pages, such as
+    "{{plink|Slayer helmet (i)}} (on [[Slayer task/Kalphites|kalphite task]] only)". The links in them say when to
+    use the item; they are no options of their own. Brackets that list alternatives, "(or: A, B)" or
+    "(Or best [[Ava's device]])", are left alone, and so is a bracket that holds just an item's picture and when to
+    use that item instead: in "{{plink|Black d'hide chaps}} ({{plinkp|Masori chaps}} if comfortable with the risk)"
+    the chaps are another option, and "(if comfortable with the risk)" is their note. Any other picture in a bracket,
+    such as the darts in "{{plink|Toxic blowpipe}} ({{plinkp|Amethyst dart}}s or better)", is part of a note.
+    -> ({index of the item's link: (the note as text, {indexes of the links inside it})},
+        {index of an option in brackets: its note})
+    """
+    starts = {m.start(): j for j, m in enumerate(links)}
+    spans, bracket_notes = {}, {}
+    for i, m in enumerate(links):
+        k = m.end()
+        while k < len(value) and value[k] in " \t":
+            k += 1
+        if k >= len(value) or value[k] != "(":
+            continue
+        depth, j, inside, closed = 0, k, set(), False
+        while j < len(value):
+            if j in starts:
+                inside.add(starts[j])
+                j = links[starts[j]].end()
+                continue
+            if value[j] == "(":
+                depth += 1
+            elif value[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    j += 1
+                    closed = True
+                    break
+            j += 1
+        text = value[k:j]
+        if not closed or not inside or re.match(r"\(\s*(?:or|best)\b", text, re.I):
+            continue
+        option = BRACKET_OPTION.fullmatch(text)
+        if option and len(inside) == 1:
+            words = link_text(option.group(1))
+            if words.count("(") == words.count(")"):
+                bracket_notes[min(inside)] = "(%s)" % words
+                continue
+        spans[i] = (link_text(text), inside)
+    return spans, bracket_notes
+
+
+# "({{plinkp|Masori chaps}} if comfortable with the risk)": an item's picture, then when to use it instead
+BRACKET_OPTION = re.compile(r"\(\s*\{\{\s*plinkp?\s*\|[^{}]*\}\}\s+((?:if|when|unless)\b[^{}\[\]]*)\)", re.I)
+
+
+def link_text(text):
+    """
+    Wikitext with links -> the text they show: "(with [[Rune arrow|rune]] or better [[arrow]]s)" gives
+    "(with rune or better arrows)". Slashes lose their spaces and " + " becomes " and ", as " / " and " + "
+    separate options; a "+" in a name, such as "Anti-venom+", stays.
+    """
+    text = clean(LINK_PATTERN.sub(lambda m: clean(link_target(m.group(0))[1]), text))
+    text = re.sub(r"\(\s+", "(", re.sub(r"\s+\)", ")", text))
+    text = re.sub(r"\s*/\s*", "/", text)
+    return re.sub(r"\s+\+\s+", " and ", text)
+
+
+def option_name(opt):
+    """
+    The name an option of parse_cell is listed under, with its note. A link's text can show only how the item
+    differs from the one before it, as the "2" of "{{plink|Rada's blessing 3}}/{{plink|Rada's blessing 2|txt=2}}" or
+    the "(uncharged)" of "{{plink|Ring of shadows (uncharged)|txt=(uncharged)}}", so the page names it then.
+    """
+    page = opt["page"].split("#", 1)[0].strip()
+    display = opt["display"].strip()
+    if display == opt["page"].strip() or page.endswith(display):
+        name = page
+    elif display.startswith("("):
+        name = page + " " + display
+    else:
+        name = display
+    return name + " " + opt["note"] if opt.get("note") else name
 
 
 def heading_before(text, pos):
@@ -960,8 +1166,11 @@ def icon_page(opt):
     return ITEM_ALIASES.get(page, page)
 
 
-def item_id(text, fragment):
-    """Item id from an item page's Infobox Item, preferring the version named by fragment."""
+def item_id(text, fragment, title=None):
+    """
+    Item id from an item page's Infobox Item: the version named by fragment, else the page's default version, else
+    the version named like the page, as the charged "Ring of shadows" beside "Ring of shadows (uncharged)".
+    """
     boxes = find_templates(text, "Infobox Item")
     if not boxes:
         return None
@@ -974,6 +1183,8 @@ def item_id(text, fragment):
     defver = named.get("defver")
     if defver:
         order.append(defver.strip())
+    elif title:
+        order += [n for n in sorted(versions, key=int) if clean(named.get("name" + n) or "").lower() == title.lower()]
     order += sorted(versions, key=lambda n: int(n))
     order.append("")
     for n in order:
@@ -1025,6 +1236,76 @@ def bring(key, ids):
     return [dict(name=name, item=ids[icon], note=note) for name, icon, note in BRING.get(key, [])]
 
 
+def setup_key(boss, name):
+    """The key players' Custom gear for a setup is saved under: see SETUP_KEYS."""
+    key = SETUP_KEYS.get((boss, name))
+    if key is None:
+        key = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+        raise SystemExit("%s: setup %r gives the key %r; give it a SETUP_KEYS entry" % (boss, name, key))
+    if (boss, key) in RETIRED_SETUP_KEYS:
+        raise SystemExit("%s: setup %r gives the retired key %r, so players' old Custom gear would come back on it;"
+                         " give it a new key in SETUP_KEYS" % (boss, name, key))
+    return key
+
+
+def check_setup_keys(path, out_bosses):
+    """
+    Stops when a setup key of the file being replaced is gone, since players' Custom gear is saved under it, or when
+    another setup of the boss is now closer to what a key named, as when the wiki adds a table and the "#2" setups
+    shift. That other setup must be new, or closer to the key's old setup than to its own: setups that were alike
+    stay alike when one of them is edited. Keys given in SETUP_KEYS count as checked. Warns when a key's setup
+    changed a lot.
+    """
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        old = json.load(f)
+
+    def options(setup):
+        return {(slot, alt) for slot, rows in setup.get("slots", {}).items() for row in rows
+                for alt in row.split(" / ")}
+
+    def similarity(a, b):
+        return len(a & b) / len(a | b) if a | b else 1.0
+
+    pinned = {(boss, key) for (boss, _), key in SETUP_KEYS.items()}
+    new = {b["id"]: {s["key"]: s for s in b.get("setups", [])} for b in out_bosses}
+    gone, moved = [], []
+    for b in old.get("bosses", []):
+        setups = new.get(b["id"], {})
+        was = {s["key"]: options(s) for s in b.get("setups", []) if "key" in s}
+        for s in b.get("setups", []):
+            if "key" not in s:
+                continue
+            pair = (b["id"], s["key"])
+            if s["key"] not in setups:
+                if pair not in RETIRED_SETUP_KEYS:
+                    gone.append("%s %s (was %r)" % (pair[0], pair[1], s["name"]))
+                continue
+            before = options(s)
+            own = similarity(before, options(setups[s["key"]]))
+            rivals = [other for key, other in setups.items() if key != s["key"]
+                      and similarity(before, options(other)) > own
+                      and (key not in was or similarity(before, options(other)) > similarity(was[key], options(other)))]
+            if pair not in pinned and rivals:
+                closest = max(rivals, key=lambda other: similarity(before, options(other)))
+                moved.append("%s %s (was %r) names %r, but %r is closer to it"
+                             % (pair[0], pair[1], s["name"], setups[s["key"]]["name"], closest["name"]))
+            elif own < 0.5:
+                print("! %s %s: the setup under this key changed (%r -> %r); check it is still the same one"
+                      % (pair[0], pair[1], s["name"], setups[s["key"]]["name"]), file=sys.stderr)
+    problems = []
+    if gone:
+        problems.append("Setup keys disappeared: %s. Add the renamed setups to SETUP_KEYS, or retired ones to"
+                        " RETIRED_SETUP_KEYS." % "; ".join(gone))
+    if moved:
+        problems.append("Setup keys may name other setups now: %s. Give the setups their old keys in SETUP_KEYS,"
+                        " or pin a key there to keep it." % "; ".join(moved))
+    if problems:
+        raise SystemExit("\n".join(problems))
+
+
 def main():
     ap = argparse.ArgumentParser()
     unknown = (set(ROUTES) | NO_ROUTE | set(BRING) | set(BRING_NOTES)) - set(BOSSES)
@@ -1034,6 +1315,8 @@ def main():
     check_bring()
     ap.add_argument("--cache", help="directory to cache wiki API answers in")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--generated", default=datetime.date.today().isoformat(),
+                    help="date the wiki answers were fetched, when re-running from a --cache made earlier")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     wiki = Wiki(args.cache)
@@ -1084,7 +1367,7 @@ def main():
         resolved, fragment, text = items[page]
         if "#" in page:
             fragment = fragment or page.split("#", 1)[1]
-        iid = item_id(text, fragment) if text else None
+        iid = item_id(text, fragment, resolved) if text else None
         if iid is None and "#" in page:
             r2, f2, t2 = wiki.pages([page.split("#", 1)[0]])[page.split("#", 1)[0]]
             iid = item_id(t2, page.split("#", 1)[1]) if t2 else None
@@ -1118,8 +1401,10 @@ def main():
                 for row in rows:
                     text = ""
                     for i, opt in enumerate(row):
-                        name = opt["page"].split("#", 1)[0] if opt["display"] == opt["page"] else opt["display"]
-                        name = name.strip()
+                        name = option_name(opt)
+                        if " / " in name or " + " in name:
+                            raise SystemExit("%s %s %s: the option %r would split in two" % (b["key"], s["name"],
+                                                                                            slot, name))
                         if i:
                             text += " + " if opt["combo"] else " / "
                         text += name
@@ -1128,9 +1413,15 @@ def main():
                             prev = item_ids.get(name)
                             if prev is None:
                                 item_ids[name] = iid
+                    if any(opt.get("bracket") for opt in row):
+                        print("  an option in brackets, check it: %s %s %s: %s" % (b["key"], s["name"], slot, text),
+                              file=sys.stderr)
                     out_rows.append(text)
                 slots[slot] = out_rows
-            setups.append(dict(name=s["name"], slots=slots))
+            setups.append(dict(name=s["name"], key=setup_key(b["key"], s["name"]), slots=slots))
+        keys = [s["key"] for s in setups]
+        if len(set(keys)) != len(keys):
+            raise SystemExit("%s: two setups share a key in %s; give one a SETUP_KEYS entry" % (b["key"], keys))
         info_text = pages[cfg["info"]][2] if cfg.get("info") else None
 
         def pick(fn, text=b["text"], fallback=info_text):
@@ -1162,8 +1453,9 @@ def main():
         )
         out_bosses.append({k: v for k, v in entry.items() if v not in (None, [], {})})
 
+    check_setup_keys(args.out, out_bosses)
     result = dict(
-        generated=datetime.date.today().isoformat(),
+        generated=args.generated,
         source="Old School RuneScape Wiki (https://oldschool.runescape.wiki), CC BY-NC-SA 3.0",
         bosses=out_bosses,
         items=dict(sorted(item_ids.items())),
