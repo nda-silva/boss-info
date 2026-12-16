@@ -41,7 +41,7 @@ public class BossInfoPlugin extends Plugin
 	 * Boss Info's version: keep it the same as in runelite-plugin.properties, which the Plugin Hub shows.
 	 * Sent with feedback, so a report says which version it came from.
 	 */
-	static final String VERSION = "0.2.0";
+	static final String VERSION = "0.3.0";
 
 	@Inject
 	private Client client;
